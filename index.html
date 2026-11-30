@@ -88,21 +88,105 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
 </section>
 <footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
 </div>
+
 <script>
-function setupChips(id){document.querySelectorAll('#'+id+' .chip').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.toggle('active')}))}
-setupChips('vibes');setupChips('wishes');
+function setupChips(id){
+  document.querySelectorAll('#'+id+' .chip').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btn.classList.toggle('active');
+    });
+  });
+}
+setupChips('vibes');
+setupChips('wishes');
+
+const plans = {
+  'ゆっくり・まったり': [
+    ['落ち着いたランチ','静かなお店でゆっくり食事。'],
+    ['公園でのんびり','自然を感じながら散歩。'],
+    ['カフェタイム','落ち着いたカフェで休憩。'],
+    ['ゆったりディナー','会話を楽しみながら夕食。']
+  ],
+  'アクティブ': [
+    ['体験型スポット','2人で楽しめる体験に挑戦。'],
+    ['街歩き','気になる場所を巡ろう。'],
+    ['アクティビティ','一緒に体を動かして楽しもう。'],
+    ['ディナー','頑張った1日の締めくくり。']
+  ],
+  'おしゃれ': [
+    ['おしゃれランチ','雰囲気のいいお店でランチ。'],
+    ['フォトスポット','素敵な景色で写真撮影。'],
+    ['人気カフェ','内装も楽しめるカフェへ。'],
+    ['雰囲気のいいディナー','特別感のある夕食。']
+  ],
+  '自然・散歩': [
+    ['自然の中でランチ','景色を楽しみながら食事。'],
+    ['公園散策','緑の多い場所を歩こう。'],
+    ['景色を楽しむ休憩','ゆっくり景色を眺めよう。'],
+    ['夜ごはん','帰りやすい場所で夕食。']
+  ],
+  '特別な日': [
+    ['少し贅沢なランチ','いつもより特別なお店へ。'],
+    ['観光・体験','思い出に残る時間を過ごそう。'],
+    ['カフェで休憩','2人でゆっくり過ごす時間。'],
+    ['記念日ディナー','特別な雰囲気で夕食。']
+  ]
+};
+
 document.getElementById('dateForm').addEventListener('submit',e=>{
- e.preventDefault();
- const area=document.getElementById('area').value.trim()||'大阪';
- const budget=Number(document.getElementById('budget').value).toLocaleString('ja-JP');
- const transport=document.getElementById('transport').value;
- const start=document.getElementById('start').value;
- const end=document.getElementById('end').value;
- const vibe=[...document.querySelectorAll('#vibes .active')].map(x=>x.textContent).join('・')||'おまかせ';
- const wishes=[...document.querySelectorAll('#wishes .active')].map(x=>x.textContent).join('・')||'特になし';
- document.getElementById('resultTitle').textContent=area+'で'+vibe+'デート';
- document.getElementById('resultMeta').textContent='予算：2人で'+budget+'円以内 ／ '+transport+' ／ '+start+'〜'+end+' ／ こだわり：'+wishes;
- const result=document.getElementById('result');result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'start'});
+  e.preventDefault();
+
+  const area=document.getElementById('area').value.trim()||'大阪';
+  const budget=Number(document.getElementById('budget').value);
+  const transport=document.getElementById('transport').value;
+  const start=document.getElementById('start').value;
+  const end=document.getElementById('end').value;
+
+  if(!start || !end || end<=start){
+    alert('終了時間は開始時間より後に設定してください。');
+    return;
+  }
+
+  const vibes=[...document.querySelectorAll('#vibes .active')]
+    .map(x=>x.textContent);
+  const wishes=[...document.querySelectorAll('#wishes .active')]
+    .map(x=>x.textContent);
+
+  const vibe=vibes[0]||'ゆっくり・まったり';
+  const plan=plans[vibe]||plans['ゆっくり・まったり'];
+
+  const startMin=Number(start.split(':')[0])*60+
+    Number(start.split(':')[1]);
+  const endMin=Number(end.split(':')[0])*60+
+    Number(end.split(':')[1]);
+
+  const stops=document.querySelectorAll('#result .stop');
+  const offsets=[0,0.25,0.55,0.8];
+
+  stops.forEach((stop,i)=>{
+    const minute=Math.round(
+      (startMin+(endMin-startMin)*offsets[i])/5
+    )*5;
+    const time=String(Math.floor(minute/60)%24).padStart(2,'0')
+      +':'+String(minute%60).padStart(2,'0');
+
+    stop.querySelector('.time').textContent=time;
+    stop.querySelector('b').textContent=plan[i][0];
+    stop.querySelector('p').textContent=plan[i][1];
+  });
+
+  document.getElementById('resultTitle').textContent=
+    area+'で'+vibe+'デート';
+
+  document.getElementById('resultMeta').textContent=
+    '予算：2人で'+budget.toLocaleString('ja-JP')+
+    '円以内 ／ '+transport+
+    ' ／ '+start+'〜'+end+
+    ' ／ こだわり：'+(wishes.join('・')||'特になし');
+
+  const result=document.getElementById('result');
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth',block:'start'});
 });
 </script>
 </body>
