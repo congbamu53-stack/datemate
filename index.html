@@ -90,14 +90,21 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
 </div>
 
 <script>
-function setupChips(id){
+function setupChips(id, exclusive=false){
   document.querySelectorAll('#'+id+' .chip').forEach(btn=>{
     btn.addEventListener('click',()=>{
-      btn.classList.toggle('active');
+      if(exclusive){
+        document.querySelectorAll('#'+id+' .chip')
+          .forEach(x=>x.classList.remove('active'));
+        btn.classList.add('active');
+      }else{
+        btn.classList.toggle('active');
+      }
     });
   });
 }
-setupChips('vibes');
+
+setupChips('vibes', true);
 setupChips('wishes');
 
 const plans = {
