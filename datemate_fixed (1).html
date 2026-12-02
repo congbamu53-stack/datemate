@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DateMate | ふたりのデートを、もっと簡単に。</title>
+<style>
+:root{--ink:#302b32;--muted:#817983;--pink:#e985a7;--pink2:#fff0f5;--line:#f0e6eb;--bg:#fffafb;--green:#4d8067}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff4f7 0,#fffafb 390px);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:var(--ink)}
+.wrap{max-width:520px;margin:0 auto;padding:22px 18px 42px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--pink)}
+.pill{font-size:11px;color:#a65d78;background:#ffe5ee;border-radius:99px;padding:7px 11px;font-weight:700}
+.hero{text-align:center;margin-bottom:27px}.heart{width:62px;height:62px;border-radius:22px;background:white;box-shadow:0 8px 28px #e8b6c733;display:grid;place-items:center;margin:0 auto 18px;font-size:29px}
+h1{font-size:29px;line-height:1.42;margin:0 0 10px;letter-spacing:-1px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px 19px;box-shadow:0 12px 35px #9d6b7a0d}
+.panel h2{font-size:17px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 20px}
+label{display:block;font-size:12px;font-weight:700;margin:16px 0 8px}
+input,select{width:100%;height:47px;border:1px solid #eadfe5;border-radius:12px;padding:0 13px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fce5ed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #eadfe5;border-radius:99px;padding:9px 13px;font-size:12px;background:white;color:#665d65;cursor:pointer}
+.chip.active{border-color:var(--pink);background:var(--pink2);color:#a64e70;font-weight:700}
+.primary{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#e985a7,#d96f98);color:white;font-size:15px;font-weight:800;margin-top:23px;cursor:pointer;box-shadow:0 8px 18px #e985a733}
+.note{text-align:center;color:#9b9299;font-size:10px;line-height:1.7;margin:13px 5px 0}
+.result{display:none;margin-top:18px}.result.show{display:block}
+.resultHead{background:linear-gradient(120deg,#fff0f5,#fff8fa);border-radius:16px;padding:16px;margin-bottom:13px}
+.resultHead small{color:#a65d78;font-weight:700}.resultHead strong{display:block;font-size:25px;margin-top:4px}
+.stop{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}.time{font-size:12px;font-weight:800;color:#c66f8e;min-width:48px;padding-top:2px}.stop b{font-size:13px}.stop p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
+@media(min-width:600px){.wrap{padding-top:30px}.hero{margin-bottom:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Date<span>Mate</span> ♡</div><div class="pill">AI DATE PLANNER</div></header>
+<section class="hero">
+  <div class="heart">💗</div>
+  <h1>ふたりの理想のデート、<br>AIと一緒に。</h1>
+  <p>予算や気分に合わせて、ぴったりの1日を提案します。</p>
+</section>
+<main class="panel">
+  <h2>どんなデートにする？</h2>
+  <p class="sub">まずは希望を教えてください。</p>
+  <form id="dateForm">
+    <label for="area">📍 出発エリア</label>
+    <input id="area" value="大阪" placeholder="例：大阪、梅田、難波" required>
+    <div class="grid">
+      <div><label for="budget">💰 2人の予算</label>
+        <select id="budget"><option value="5000">5,000円以内</option><option value="10000" selected>10,000円以内</option><option value="15000">15,000円以内</option><option value="20000">20,000円以内</option><option value="30000">30,000円以内</option></select>
+      </div>
+      <div><label for="transport">🚃 移動手段</label>
+        <select id="transport"><option>電車・徒歩</option><option>車</option><option>どちらでも</option></select>
+      </div>
+    </div>
+    <div class="grid">
+      <div><label for="start">🕛 開始時間</label><input id="start" type="time" value="12:00"></div>
+      <div><label for="end">🌙 終了時間</label><input id="end" type="time" value="20:00"></div>
+    </div>
+    <label>✨ デートの雰囲気</label>
+    <div class="chips" id="vibes">
+      <button type="button" class="chip active">ゆっくり・まったり</button>
+      <button type="button" class="chip">アクティブ</button>
+      <button type="button" class="chip">おしゃれ</button>
+      <button type="button" class="chip">自然・散歩</button>
+      <button type="button" class="chip">特別な日</button>
+    </div>
+    <label>♡ こだわり</label>
+    <div class="chips" id="wishes">
+      <button type="button" class="chip active">人混み少なめ</button>
+      <button type="button" class="chip">雨でも楽しめる</button>
+      <button type="button" class="chip">写真を撮りたい</button>
+      <button type="button" class="chip">食べ歩きしたい</button>
+      <button type="button" class="chip">お金をかけすぎない</button>
+    </div>
+    <button class="primary" type="submit">ふたりのデートプランを作る ♡</button>
+    <p class="note">現在は画面デザイン確認用の試作品です。表示されるプランはサンプルで、実在施設の空き状況や料金を確認したものではありません。</p>
+  </form>
+</main>
+<section class="panel result" id="result" aria-live="polite">
+  <div class="resultHead"><small>DATE PLAN PREVIEW</small><strong id="resultTitle">大阪でのんびりデート</strong><span id="resultMeta" style="font-size:12px;color:#817983"></span></div>
+  <div class="stop"><div class="time">12:00</div><div><b>ゆったりランチ</b><p>落ち着いて話せるお店で、まずはお昼ごはん。</p></div></div>
+  <div class="stop"><div class="time">14:00</div><div><b>公園や街を散策</b><p>景色を楽しみながら、ふたりのペースで散歩。</p></div></div>
+  <div class="stop"><div class="time">16:00</div><div><b>カフェでひと休み</b><p>歩き疲れたらカフェでゆっくり休憩。</p></div></div>
+  <div class="stop"><div class="time">18:00</div><div><b>夜ごはん</b><p>予算に合わせて夕食。帰りやすい場所を選ぼう。</p></div></div>
+  <button class="primary" type="button" onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">条件を変更する</button>
+</section>
+<footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 雰囲気は1つだけ、こだわりは複数選択できるようにする
+  document.querySelectorAll('#vibes .chip').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('#vibes .chip').forEach(chip => {
+        chip.classList.remove('active');
+      });
+      button.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('#wishes .chip').forEach(button => {
+    button.addEventListener('click', () => {
+      button.classList.toggle('active');
+    });
+  });
+
+  const plans = {
+    'ゆっくり・まったり': [
+      ['落ち着いたランチ', '静かなお店でゆっくり食事。'],
+      ['公園でのんびり', '自然を感じながら散歩。'],
+      ['カフェタイム', '落ち着いたカフェで休憩。'],
+      ['ゆったりディナー', '会話を楽しみながら夕食。']
+    ],
+    'アクティブ': [
+      ['体験型スポット', '2人で楽しめる体験に挑戦。'],
+      ['街歩き', '気になる場所を巡ろう。'],
+      ['アクティビティ', '一緒に体を動かして楽しもう。'],
+      ['ディナー', '頑張った1日の締めくくり。']
+    ],
+    'おしゃれ': [
+      ['おしゃれランチ', '雰囲気のいいお店でランチ。'],
+      ['フォトスポット', '素敵な景色で写真撮影。'],
+      ['人気カフェ', '内装も楽しめるカフェへ。'],
+      ['雰囲気のいいディナー', '特別感のある夕食。']
+    ],
+    '自然・散歩': [
+      ['自然の中でランチ', '景色を楽しみながら食事。'],
+      ['公園散策', '緑の多い場所を歩こう。'],
+      ['景色を楽しむ休憩', 'ゆっくり景色を眺めよう。'],
+      ['夜ごはん', '帰りやすい場所で夕食。']
+    ],
+    '特別な日': [
+      ['少し贅沢なランチ', 'いつもより特別なお店へ。'],
+      ['観光・体験', '思い出に残る時間を過ごそう。'],
+      ['カフェで休憩', '2人でゆっくり過ごす時間。'],
+      ['記念日ディナー', '特別な雰囲気で夕食。']
+    ]
+  };
+
+  document.getElementById('dateForm').addEventListener('submit', event => {
+    event.preventDefault();
+
+    const area = document.getElementById('area').value.trim() || '大阪';
+    const budget = Number(document.getElementById('budget').value);
+    const transport = document.getElementById('transport').value;
+    const start = document.getElementById('start').value;
+    const end = document.getElementById('end').value;
+
+    if (!start || !end || end <= start) {
+      alert('終了時間は開始時間より後に設定してください。');
+      return;
+    }
+
+    const selectedVibe = document.querySelector('#vibes .chip.active');
+    const vibe = selectedVibe ? selectedVibe.textContent.trim() : 'ゆっくり・まったり';
+    const wishes = [...document.querySelectorAll('#wishes .chip.active')]
+      .map(chip => chip.textContent.trim());
+    const plan = plans[vibe] || plans['ゆっくり・まったり'];
+
+    const toMinutes = value => {
+      const [hours, minutes] = value.split(':').map(Number);
+      return hours * 60 + minutes;
+    };
+    const startMin = toMinutes(start);
+    const endMin = toMinutes(end);
+    const offsets = [0, 0.25, 0.55, 0.8];
+    const stops = document.querySelectorAll('#result .stop');
+
+    stops.forEach((stop, index) => {
+      const minute = Math.round(
+        (startMin + (endMin - startMin) * offsets[index]) / 5
+      ) * 5;
+      const time = String(Math.floor(minute / 60) % 24).padStart(2, '0')
+        + ':' + String(minute % 60).padStart(2, '0');
+
+      stop.querySelector('.time').textContent = time;
+      stop.querySelector('b').textContent = plan[index][0];
+      stop.querySelector('p').textContent = plan[index][1];
+    });
+
+    document.getElementById('resultTitle').textContent = area + 'で' + vibe + 'デート';
+    document.getElementById('resultMeta').textContent =
+      '予算：2人で' + budget.toLocaleString('ja-JP') +
+      '円以内 ／ ' + transport +
+      ' ／ ' + start + '〜' + end +
+      ' ／ こだわり：' + (wishes.join('・') || '特になし');
+
+    const result = document.getElementById('result');
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
