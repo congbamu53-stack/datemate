@@ -595,13 +595,37 @@ function openSpotList(category, input) {
   if (places.length === 0) {
     results.textContent = 'この条件のお店は、まだ登録されていません。';
   } else {
-    places.forEach(place => {
-      const card = document.createElement('div');
-      card.className = 'summaryCard';
-      card.style.marginBottom = '10px';
-      card.textContent = place;
-      results.appendChild(card);
-    });
+places.forEach(place => {
+  const card = document.createElement('div');
+  card.className = 'summaryCard';
+  card.style.marginBottom = '12px';
+  card.style.padding = '16px';
+
+  const name = document.createElement('b');
+  name.textContent = place;
+  name.style.display = 'block';
+  name.style.fontSize = '15px';
+
+  const note = document.createElement('small');
+  note.textContent = '登録済みサンプル候補・詳細情報は未確認';
+  note.style.display = 'block';
+  note.style.marginTop = '6px';
+  note.style.color = '#817983';
+
+  const link = document.createElement('a');
+  link.href = 'https://www.google.com/maps/search/?api=1&query='
+    + encodeURIComponent(place + ' ' + area);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Googleマップで探す →';
+  link.style.display = 'inline-block';
+  link.style.marginTop = '12px';
+  link.style.color = '#c66f8e';
+  link.style.fontSize = '13px';
+
+  card.replaceChildren(name, note, link);
+  results.appendChild(card);
+});
   }
 
   document.getElementById('result').style.display = 'none';
