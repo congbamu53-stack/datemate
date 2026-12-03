@@ -196,7 +196,7 @@ const spots = areaSpots[input.area] || areaSpots['大阪'];
       ]
     };
 
-    const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((item, index) => {
+const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((item, index) => {
   const spotNames = [spots.lunch, spots.walk, spots.cafe, spots.dinner];
   const spotList = spotNames[index];
 
