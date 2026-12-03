@@ -256,7 +256,10 @@ const missingIds = requiredIds.filter(
 );
 
 if (missingIds.length > 0) {
-  alert('見つからないHTMLのID：' + missingIds.join(', '));
+  alert(
+    '不足ID：' + missingIds.join(', ') +
+    '\n現在のページURL：' + location.href
+  );
   return;
 }
     document.getElementById('resultTitle').textContent = data.title;
