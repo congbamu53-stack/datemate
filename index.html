@@ -25,6 +25,19 @@ input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fce5ed}
 .primary{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#e985a7,#d96f98);color:white;font-size:15px;font-weight:800;margin-top:23px;cursor:pointer;box-shadow:0 8px 18px #e985a733}
 .note{text-align:center;color:#9b9299;font-size:10px;line-height:1.7;margin:13px 5px 0}
 .result{display:none;margin-top:18px}.result.show{display:block}
+.resultIntro{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 14px}
+.summaryGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 16px}
+.summaryCard{background:#fff8fa;border:1px solid var(--line);border-radius:13px;padding:12px}
+.summaryCard small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.summaryCard b{font-size:14px}
+.resultSectionTitle{font-size:14px;margin:18px 0 4px}
+.stop{align-items:flex-start}
+.stopIcon{width:34px;height:34px;border-radius:11px;background:var(--pink2);display:grid;place-items:center;flex:0 0 34px;font-size:16px}
+.stop .time{min-width:47px}
+.tipBox{background:#f7fbf8;border:1px solid #e3eee7;border-radius:14px;padding:13px;margin-top:15px}
+.tipBox b{font-size:12px;color:var(--green)}
+.tipBox p{font-size:12px;color:#63756b;line-height:1.7;margin:5px 0 0}
+
 .resultHead{background:linear-gradient(120deg,#fff0f5,#fff8fa);border-radius:16px;padding:16px;margin-bottom:13px}
 .resultHead small{color:#a65d78;font-weight:700}.resultHead strong{display:block;font-size:25px;margin-top:4px}
 .stop{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}.time{font-size:12px;font-weight:800;color:#c66f8e;min-width:48px;padding-top:2px}.stop b{font-size:13px}.stop p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.6}
@@ -79,121 +92,141 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
   </form>
 </main>
 <section class="panel result" id="result" aria-live="polite">
-  <div class="resultHead"><small>DATE PLAN PREVIEW</small><strong id="resultTitle">大阪でのんびりデート</strong><span id="resultMeta" style="font-size:12px;color:#817983"></span></div>
-  <div class="stop"><div class="time">12:00</div><div><b>ゆったりランチ</b><p>落ち着いて話せるお店で、まずはお昼ごはん。</p></div></div>
-  <div class="stop"><div class="time">14:00</div><div><b>公園や街を散策</b><p>景色を楽しみながら、ふたりのペースで散歩。</p></div></div>
-  <div class="stop"><div class="time">16:00</div><div><b>カフェでひと休み</b><p>歩き疲れたらカフェでゆっくり休憩。</p></div></div>
-  <div class="stop"><div class="time">18:00</div><div><b>夜ごはん</b><p>予算に合わせて夕食。帰りやすい場所を選ぼう。</p></div></div>
-  <button class="primary" type="button" onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">条件を変更する</button>
+  <div class="resultHead">
+    <small>YOUR DATE PLAN</small>
+    <strong id="resultTitle">大阪でのんびりデート</strong>
+    <div id="resultMeta" style="font-size:12px;color:#817983;line-height:1.8;margin-top:7px"></div>
+  </div>
+  <p class="resultIntro" id="resultIntro">ふたりの希望に合わせた、無理なく楽しめるデートプランです。</p>
+  <div class="summaryGrid">
+    <div class="summaryCard"><small>予算の目安（2人）</small><b id="budgetSummary">10,000円以内</b></div>
+    <div class="summaryCard"><small>プランの雰囲気</small><b id="vibeSummary">のんびり</b></div>
+  </div>
+  <h3 class="resultSectionTitle">当日のスケジュール</h3>
+  <div class="stop"><div class="time">12:00</div><div class="stopIcon">🍴</div><div><b>ゆったりランチ</b><p>落ち着いて話せるお店で、まずはお昼ごはん。</p></div></div>
+  <div class="stop"><div class="time">14:00</div><div class="stopIcon">🌿</div><div><b>公園や街を散策</b><p>景色を楽しみながら、ふたりのペースで散歩。</p></div></div>
+  <div class="stop"><div class="time">16:00</div><div class="stopIcon">☕</div><div><b>カフェでひと休み</b><p>歩き疲れたらカフェでゆっくり休憩。</p></div></div>
+  <div class="stop"><div class="time">18:00</div><div class="stopIcon">🌙</div><div><b>夜ごはん</b><p>予算に合わせて夕食。帰りやすい場所を選ぼう。</p></div></div>
+  <div class="tipBox"><b>♡ DateMateからのひとこと</b><p id="dateTip">予定を詰め込みすぎず、ふたりのペースで楽しもう。</p></div>
+  <button class="primary" type="button" onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">条件を変更する ♡</button>
 </section>
 <footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
 </div>
 
 <script>
-function setupChips(id, exclusive=false){
-  document.querySelectorAll('#'+id+' .chip').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      if(exclusive){
-        document.querySelectorAll('#'+id+' .chip')
-          .forEach(x=>x.classList.remove('active'));
-        btn.classList.add('active');
-      }else{
-        btn.classList.toggle('active');
-      }
+document.addEventListener('DOMContentLoaded', () => {
+  // 雰囲気は1つだけ、こだわりは複数選択できるようにする
+  document.querySelectorAll('#vibes .chip').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('#vibes .chip').forEach(chip => {
+        chip.classList.remove('active');
+      });
+      button.classList.add('active');
     });
   });
-}
 
-setupChips('vibes', true);
-setupChips('wishes');
-
-const plans = {
-  'ゆっくり・まったり': [
-    ['落ち着いたランチ','静かなお店でゆっくり食事。'],
-    ['公園でのんびり','自然を感じながら散歩。'],
-    ['カフェタイム','落ち着いたカフェで休憩。'],
-    ['ゆったりディナー','会話を楽しみながら夕食。']
-  ],
-  'アクティブ': [
-    ['体験型スポット','2人で楽しめる体験に挑戦。'],
-    ['街歩き','気になる場所を巡ろう。'],
-    ['アクティビティ','一緒に体を動かして楽しもう。'],
-    ['ディナー','頑張った1日の締めくくり。']
-  ],
-  'おしゃれ': [
-    ['おしゃれランチ','雰囲気のいいお店でランチ。'],
-    ['フォトスポット','素敵な景色で写真撮影。'],
-    ['人気カフェ','内装も楽しめるカフェへ。'],
-    ['雰囲気のいいディナー','特別感のある夕食。']
-  ],
-  '自然・散歩': [
-    ['自然の中でランチ','景色を楽しみながら食事。'],
-    ['公園散策','緑の多い場所を歩こう。'],
-    ['景色を楽しむ休憩','ゆっくり景色を眺めよう。'],
-    ['夜ごはん','帰りやすい場所で夕食。']
-  ],
-  '特別な日': [
-    ['少し贅沢なランチ','いつもより特別なお店へ。'],
-    ['観光・体験','思い出に残る時間を過ごそう。'],
-    ['カフェで休憩','2人でゆっくり過ごす時間。'],
-    ['記念日ディナー','特別な雰囲気で夕食。']
-  ]
-};
-
-document.getElementById('dateForm').addEventListener('submit',e=>{
-  e.preventDefault();
-
-  const area=document.getElementById('area').value.trim()||'大阪';
-  const budget=Number(document.getElementById('budget').value);
-  const transport=document.getElementById('transport').value;
-  const start=document.getElementById('start').value;
-  const end=document.getElementById('end').value;
-
-  if(!start || !end || end<=start){
-    alert('終了時間は開始時間より後に設定してください。');
-    return;
-  }
-
-  const vibes=[...document.querySelectorAll('#vibes .active')]
-    .map(x=>x.textContent);
-  const wishes=[...document.querySelectorAll('#wishes .active')]
-    .map(x=>x.textContent);
-
-  const vibe=vibes[0]||'ゆっくり・まったり';
-  const plan=plans[vibe]||plans['ゆっくり・まったり'];
-
-  const startMin=Number(start.split(':')[0])*60+
-    Number(start.split(':')[1]);
-  const endMin=Number(end.split(':')[0])*60+
-    Number(end.split(':')[1]);
-
-  const stops=document.querySelectorAll('#result .stop');
-  const offsets=[0,0.25,0.55,0.8];
-
-  stops.forEach((stop,i)=>{
-    const minute=Math.round(
-      (startMin+(endMin-startMin)*offsets[i])/5
-    )*5;
-    const time=String(Math.floor(minute/60)%24).padStart(2,'0')
-      +':'+String(minute%60).padStart(2,'0');
-
-    stop.querySelector('.time').textContent=time;
-    stop.querySelector('b').textContent=plan[i][0];
-    stop.querySelector('p').textContent=plan[i][1];
+  document.querySelectorAll('#wishes .chip').forEach(button => {
+    button.addEventListener('click', () => {
+      button.classList.toggle('active');
+    });
   });
 
-  document.getElementById('resultTitle').textContent=
-    area+'で'+vibe+'デート';
+  const plans = {
+    'ゆっくり・まったり': [
+      ['落ち着いたランチ', '静かなお店でゆっくり食事。'],
+      ['公園でのんびり', '自然を感じながら散歩。'],
+      ['カフェタイム', '落ち着いたカフェで休憩。'],
+      ['ゆったりディナー', '会話を楽しみながら夕食。']
+    ],
+    'アクティブ': [
+      ['体験型スポット', '2人で楽しめる体験に挑戦。'],
+      ['街歩き', '気になる場所を巡ろう。'],
+      ['アクティビティ', '一緒に体を動かして楽しもう。'],
+      ['ディナー', '頑張った1日の締めくくり。']
+    ],
+    'おしゃれ': [
+      ['おしゃれランチ', '雰囲気のいいお店でランチ。'],
+      ['フォトスポット', '素敵な景色で写真撮影。'],
+      ['人気カフェ', '内装も楽しめるカフェへ。'],
+      ['雰囲気のいいディナー', '特別感のある夕食。']
+    ],
+    '自然・散歩': [
+      ['自然の中でランチ', '景色を楽しみながら食事。'],
+      ['公園散策', '緑の多い場所を歩こう。'],
+      ['景色を楽しむ休憩', 'ゆっくり景色を眺めよう。'],
+      ['夜ごはん', '帰りやすい場所で夕食。']
+    ],
+    '特別な日': [
+      ['少し贅沢なランチ', 'いつもより特別なお店へ。'],
+      ['観光・体験', '思い出に残る時間を過ごそう。'],
+      ['カフェで休憩', '2人でゆっくり過ごす時間。'],
+      ['記念日ディナー', '特別な雰囲気で夕食。']
+    ]
+  };
 
-  document.getElementById('resultMeta').textContent=
-    '予算：2人で'+budget.toLocaleString('ja-JP')+
-    '円以内 ／ '+transport+
-    ' ／ '+start+'〜'+end+
-    ' ／ こだわり：'+(wishes.join('・')||'特になし');
+  document.getElementById('dateForm').addEventListener('submit', event => {
+    event.preventDefault();
 
-  const result=document.getElementById('result');
-  result.classList.add('show');
-  result.scrollIntoView({behavior:'smooth',block:'start'});
+    const area = document.getElementById('area').value.trim() || '大阪';
+    const budget = Number(document.getElementById('budget').value);
+    const transport = document.getElementById('transport').value;
+    const start = document.getElementById('start').value;
+    const end = document.getElementById('end').value;
+
+    if (!start || !end || end <= start) {
+      alert('終了時間は開始時間より後に設定してください。');
+      return;
+    }
+
+    const selectedVibe = document.querySelector('#vibes .chip.active');
+    const vibe = selectedVibe ? selectedVibe.textContent.trim() : 'ゆっくり・まったり';
+    const wishes = [...document.querySelectorAll('#wishes .chip.active')]
+      .map(chip => chip.textContent.trim());
+    const plan = plans[vibe] || plans['ゆっくり・まったり'];
+
+    const toMinutes = value => {
+      const [hours, minutes] = value.split(':').map(Number);
+      return hours * 60 + minutes;
+    };
+    const startMin = toMinutes(start);
+    const endMin = toMinutes(end);
+    const offsets = [0, 0.25, 0.55, 0.8];
+    const stops = document.querySelectorAll('#result .stop');
+
+    stops.forEach((stop, index) => {
+      const minute = Math.round(
+        (startMin + (endMin - startMin) * offsets[index]) / 5
+      ) * 5;
+      const time = String(Math.floor(minute / 60) % 24).padStart(2, '0')
+        + ':' + String(minute % 60).padStart(2, '0');
+
+      stop.querySelector('.time').textContent = time;
+      stop.querySelector('b').textContent = plan[index][0];
+      stop.querySelector('p').textContent = plan[index][1];
+    });
+
+    document.getElementById('resultTitle').textContent = area + 'で' + vibe + 'デート';
+    document.getElementById('resultMeta').textContent =
+      '📍 ' + area + '発 ／ ' + transport + ' ／ ' + start + '〜' + end +
+      ' ／ こだわり：' + (wishes.join('・') || '特になし');
+    document.getElementById('budgetSummary').textContent =
+      budget.toLocaleString('ja-JP') + '円以内';
+    document.getElementById('vibeSummary').textContent = vibe;
+    document.getElementById('resultIntro').textContent =
+      area + 'を出発地点に、' + vibe + 'の雰囲気を楽しめる流れにしました。';
+    const tips = [];
+    if (wishes.includes('人混み少なめ')) tips.push('混雑しやすい時間帯を避けて、落ち着ける場所を選ぶのがおすすめ。');
+    if (wishes.includes('雨でも楽しめる')) tips.push('雨予報なら、散策時間を屋内スポットやカフェに置き換えよう。');
+    if (wishes.includes('写真を撮りたい')) tips.push('景色や店内など、ふたりで写真を残せる時間も作ろう。');
+    if (wishes.includes('食べ歩きしたい')) tips.push('食べ歩きをするなら、昼食は軽めにしておくと楽しみやすいよ。');
+    if (wishes.includes('お金をかけすぎない')) tips.push('移動費と食事代を先に確保して、無料で楽しめる場所も組み合わせよう。');
+    document.getElementById('dateTip').textContent =
+      tips.join(' ') || '予定を詰め込みすぎず、ふたりのペースで楽しもう。';
+
+    const result = document.getElementById('result');
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 });
 </script>
 </body>
