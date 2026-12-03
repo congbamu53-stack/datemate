@@ -363,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const datePlan = generatePlanData(input);
   renderPlan(datePlan, input);
 } catch (error) {
-  alert('エラーが発生しました：' + error.message);
+  alert('エラー内容：' + error.stack);
   console.error(error);
     }
   });
