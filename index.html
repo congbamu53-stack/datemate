@@ -655,7 +655,13 @@ breakdown.appendChild(totalRow);
     event.preventDefault();
 
     const input = {
-      area: document.getElementById('area').value.trim() || '大阪',
+      area: (() => {
+  const value = document.getElementById('area').value.trim();
+  if (value.includes('梅田')) return '梅田';
+  if (value.includes('難波') || value.includes('なんば')) return '難波';
+  if (value.includes('天王寺')) return '天王寺';
+  return '大阪';
+})(),
       budget: Number(document.getElementById('budget').value),
       transport: document.getElementById('transport').value,
       start: document.getElementById('start').value,
