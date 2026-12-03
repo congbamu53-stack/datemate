@@ -127,18 +127,8 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
   </div>
   <div class="tipBox"><b>♡ DateMateからのひとこと</b><p id="dateTip">予定を詰め込みすぎず、ふたりのペースで楽しもう。</p></div>
   <button class="primary" type="button" onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">条件を変更する ♡</button>
-<button class="primary" type="button"
-  onclick="document.getElementById('spotSearch').scrollIntoView({behavior:'smooth'})">
-  もっとお店を探す ♡
-</button>
-<div id="spotSearch" class="panel" style="margin-top:20px;">
-  <h2>もっとお店を探す ♡</h2>
-  <p class="sub">気になるお店を見つけて、デートプランを充実させよう。</p>
 
-  <div id="spotSearchResults">
-    <p>ここにおすすめのお店が表示されます。</p>
-  </div>
-</div>
+
 </section>
 <section class="panel" id="spotListScreen" style="display:none; margin-top:18px;">
   <button type="button" class="chip" id="backToPlan">← プランに戻る</button>
@@ -830,56 +820,6 @@ breakdown.appendChild(totalRow);
     }
   });
 });
-  // 店舗検索ボタン
-  document.querySelector('#spotSearchResults').innerHTML =
-    '<p>店舗候補を読み込む準備ができました。</p>';
-
-  document.querySelector('#spotSearch').style.display = 'none';
-
-  document.querySelector('button[onclick*="spotSearch"]').addEventListener('click', () => {
-    const area = document.getElementById('area').value;
-    const budget = Number(document.getElementById('budget').value);
-
-    const areaName =
-      area.includes('梅田') ? '梅田' :
-      area.includes('難波') || area.includes('なんば') ? '難波' :
-      area.includes('天王寺') ? '天王寺' : '大阪';
-
-    const budgetType =
-      budget <= 5000 ? '節約' :
-      budget <= 10000 ? '標準' :
-      budget <= 15000 ? '充実' : '贅沢';
-
-    const options = window.dateMateSpotOptions?.[areaName]?.[budgetType];
-
-    const results = document.getElementById('spotSearchResults');
-    results.replaceChildren();
-
-    if (!options) {
-      results.textContent = 'このエリアのお店は、まだ登録されていません。';
-      return;
-    }
-
-    Object.entries(options).forEach(([category, places]) => {
-      const heading = document.createElement('h3');
-      heading.textContent =
-        category === 'lunch' ? '🍴 ランチ' :
-        category === 'walk' ? '🌿 お出かけスポット' :
-        category === 'cafe' ? '☕ カフェ' : '🌙 ディナー';
-
-      results.appendChild(heading);
-
-      places.forEach(place => {
-        const card = document.createElement('div');
-        card.className = 'summaryCard';
-        card.style.marginBottom = '9px';
-        card.textContent = place;
-        results.appendChild(card);
-      });
-    });
-
-    document.getElementById('spotSearch').style.display = 'block';
-  });
 </script>
 </body>
 </html>
