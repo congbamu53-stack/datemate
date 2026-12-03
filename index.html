@@ -131,9 +131,9 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
 <footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
 </div>
 
-<script>
+ 
 document.addEventListener('DOMContentLoaded', () => {
-  // 雰囲気は1つだけ、こだわりは複数選択できるようにする
+  // 雰囲気は1つだけ選択
   document.querySelectorAll('#vibes .chip').forEach(button => {
     button.addEventListener('click', () => {
       document.querySelectorAll('#vibes .chip').forEach(chip => {
@@ -143,120 +143,226 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // こだわりは複数選択
   document.querySelectorAll('#wishes .chip').forEach(button => {
     button.addEventListener('click', () => {
       button.classList.toggle('active');
     });
   });
 
-  const plans = {
-    'ゆっくり・まったり': [
-      ['落ち着いたランチ', '静かなお店でゆっくり食事。'],
-      ['公園でのんびり', '自然を感じながら散歩。'],
-      ['カフェタイム', '落ち着いたカフェで休憩。'],
-      ['ゆったりディナー', '会話を楽しみながら夕食。']
-    ],
-    'アクティブ': [
-      ['体験型スポット', '2人で楽しめる体験に挑戦。'],
-      ['街歩き', '気になる場所を巡ろう。'],
-      ['アクティビティ', '一緒に体を動かして楽しもう。'],
-      ['ディナー', '頑張った1日の締めくくり。']
-    ],
-    'おしゃれ': [
-      ['おしゃれランチ', '雰囲気のいいお店でランチ。'],
-      ['フォトスポット', '素敵な景色で写真撮影。'],
-      ['人気カフェ', '内装も楽しめるカフェへ。'],
-      ['雰囲気のいいディナー', '特別感のある夕食。']
-    ],
-    '自然・散歩': [
-      ['自然の中でランチ', '景色を楽しみながら食事。'],
-      ['公園散策', '緑の多い場所を歩こう。'],
-      ['景色を楽しむ休憩', 'ゆっくり景色を眺めよう。'],
-      ['夜ごはん', '帰りやすい場所で夕食。']
-    ],
-    '特別な日': [
-      ['少し贅沢なランチ', 'いつもより特別なお店へ。'],
-      ['観光・体験', '思い出に残る時間を過ごそう。'],
-      ['カフェで休憩', '2人でゆっくり過ごす時間。'],
-      ['記念日ディナー', '特別な雰囲気で夕食。']
-    ]
-  };
+  // サンプルプランを作成する関数
+  // 将来はこの部分をAIからのデータ取得に置き換える
+  function generatePlanData(input) {
+    const plans = {
+      'ゆっくり・まったり': [
+        ['🍴', '落ち着いたランチ', '静かなお店でゆっくり食事。'],
+        ['🌿', '公園でのんびり', '自然を感じながら散歩。'],
+        ['☕', 'カフェタイム', '落ち着いたカフェで休憩。'],
+        ['🌙', 'ゆったりディナー', '会話を楽しみながら夕食。']
+      ],
+      'アクティブ': [
+        ['🎨', '体験型スポット', '2人で楽しめる体験に挑戦。'],
+        ['🚶', '街歩き', '気になる場所を巡ろう。'],
+        ['🎯', 'アクティビティ', '一緒に体を動かして楽しもう。'],
+        ['🍽️', 'ディナー', '1日の締めくくりに夕食。']
+      ],
+      'おしゃれ': [
+        ['🍴', 'おしゃれランチ', '雰囲気のいいお店でランチ。'],
+        ['📷', 'フォトスポット', '素敵な景色で写真撮影。'],
+        ['☕', '人気カフェ', '内装も楽しめるカフェへ。'],
+        ['🌙', 'ディナー', '雰囲気のいいお店で夕食。']
+      ],
+      '自然・散歩': [
+        ['🍴', '自然の中でランチ', '景色を楽しみながら食事。'],
+        ['🌳', '公園散策', '緑の多い場所を歩こう。'],
+        ['🌼', '景色を楽しむ休憩', 'ゆっくり景色を眺めよう。'],
+        ['🍽️', '夜ごはん', '帰りやすい場所で夕食。']
+      ],
+      '特別な日': [
+        ['🥂', '少し贅沢なランチ', 'いつもより特別なお店へ。'],
+        ['🎁', '観光・体験', '思い出に残る時間を過ごそう。'],
+        ['☕', 'カフェで休憩', '2人でゆっくり過ごす時間。'],
+        ['💐', '記念日ディナー', '特別な雰囲気で夕食。']
+      ]
+    };
 
+    const plan = plans[input.vibe] || plans['ゆっくり・まったり'];
+
+    const toMinutes = value => {
+      const [h, m] = value.split(':').map(Number);
+      return h * 60 + m;
+    };
+
+    const start = toMinutes(input.start);
+    const end = toMinutes(input.end);
+    const offsets = [0, 0.25, 0.55, 0.8];
+
+    const schedule = plan.map((item, index) => {
+      const minute = Math.round(
+        (start + (end - start) * offsets[index]) / 5
+      ) * 5;
+
+      const time =
+        String(Math.floor(minute / 60) % 24).padStart(2, '0') +
+        ':' +
+        String(minute % 60).padStart(2, '0');
+
+      return {
+        time: time,
+        icon: item[0],
+        place: item[1],
+        activity: item[2],
+        stay: ['約90分', '約90分', '約60分', '約90分'][index],
+        travel: ['移動約15分', '移動約10分', '移動約15分', ''][index]
+      };
+    });
+
+    const lunch = Math.round(input.budget * 0.20 / 100) * 100;
+    const cafe = Math.round(input.budget * 0.15 / 100) * 100;
+    const dinner = Math.round(input.budget * 0.45 / 100) * 100;
+    const transport = input.budget - lunch - cafe - dinner;
+
+    return {
+      title: input.area + 'で' + input.vibe + 'デート',
+      summary: input.area + 'を出発地点にしたデートプランです。',
+      schedule: schedule,
+      budget: {
+        lunch: lunch,
+        cafe: cafe,
+        dinner: dinner,
+        transport: transport,
+        total: input.budget
+      },
+      advice: input.wishes
+    };
+  }
+
+  // データを画面に表示する関数
+  function renderPlan(data, input) {
+    document.getElementById('resultTitle').textContent = data.title;
+    document.getElementById('resultIntro').textContent = data.summary;
+
+    document.getElementById('resultMeta').textContent =
+      '📍 ' + input.area + '発 ／ ' + input.transport +
+      ' ／ ' + input.start + '〜' + input.end +
+      ' ／ こだわり：' + (input.wishes.join('・') || '特になし');
+
+    document.getElementById('budgetSummary').textContent =
+      input.budget.toLocaleString('ja-JP') + '円以内';
+
+    document.getElementById('vibeSummary').textContent = input.vibe;
+
+    // スケジュール表示
+    const scheduleList = document.getElementById('scheduleList');
+    scheduleList.replaceChildren();
+
+    data.schedule.forEach(stop => {
+      const item = document.createElement('div');
+      item.className = 'stop';
+
+      const time = document.createElement('div');
+      time.className = 'time';
+      time.textContent = stop.time;
+
+      const icon = document.createElement('div');
+      icon.className = 'stopIcon';
+      icon.textContent = stop.icon;
+
+      const info = document.createElement('div');
+      info.className = 'stopInfo';
+
+      const name = document.createElement('b');
+      name.textContent = stop.place;
+
+      const description = document.createElement('p');
+      description.textContent = stop.activity;
+
+      const detail = document.createElement('small');
+      detail.textContent =
+        '滞在：' + stop.stay +
+        (stop.travel ? ' · ' + stop.travel : '');
+
+      info.append(name, description, detail);
+      item.append(time, icon, info);
+      scheduleList.appendChild(item);
+    });
+
+    // 予算表示
+    const budget = data.budget;
+    const breakdown = document.getElementById('budgetBreakdown');
+    const values = [
+      ['ランチ', budget.lunch],
+      ['カフェ', budget.cafe],
+      ['夕食', budget.dinner],
+      ['交通費・その他', budget.transport]
+    ];
+
+    breakdown.replaceChildren();
+
+    values.forEach(([label, amount]) => {
+      const row = document.createElement('div');
+      const name = document.createElement('span');
+      const price = document.createElement('b');
+
+      name.textContent = label;
+      price.textContent = amount.toLocaleString('ja-JP') + '円';
+
+      row.append(name, price);
+      breakdown.appendChild(row);
+    });
+
+    const totalRow = document.createElement('div');
+    totalRow.className = 'budgetTotal';
+
+    const totalName = document.createElement('span');
+    totalName.textContent = '合計目安';
+
+    const totalPrice = document.createElement('b');
+    totalPrice.textContent =
+      budget.total.toLocaleString('ja-JP') + '円';
+
+    totalRow.append(totalName, totalPrice);
+    breakdown.appendChild(totalRow);
+
+    document.getElementById('budgetTotal').textContent =
+      budget.total.toLocaleString('ja-JP') + '円';
+
+    document.getElementById('dateTip').textContent =
+      data.advice.join(' ') ||
+      '予定を詰め込みすぎず、ふたりのペースで楽しもう。';
+
+    document.getElementById('result').classList.add('show');
+    document.getElementById('result').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+  // フォーム送信
   document.getElementById('dateForm').addEventListener('submit', event => {
     event.preventDefault();
 
-    const area = document.getElementById('area').value.trim() || '大阪';
-    const budget = Number(document.getElementById('budget').value);
-    const transport = document.getElementById('transport').value;
-    const start = document.getElementById('start').value;
-    const end = document.getElementById('end').value;
+    const input = {
+      area: document.getElementById('area').value.trim() || '大阪',
+      budget: Number(document.getElementById('budget').value),
+      transport: document.getElementById('transport').value,
+      start: document.getElementById('start').value,
+      end: document.getElementById('end').value,
+      vibe: document.querySelector('#vibes .chip.active')?.textContent.trim()
+        || 'ゆっくり・まったり',
+      wishes: [...document.querySelectorAll('#wishes .chip.active')]
+        .map(chip => chip.textContent.trim())
+    };
 
-    if (!start || !end || end <= start) {
+    if (!input.start || !input.end || input.end <= input.start) {
       alert('終了時間は開始時間より後に設定してください。');
       return;
     }
 
-    const selectedVibe = document.querySelector('#vibes .chip.active');
-    const vibe = selectedVibe ? selectedVibe.textContent.trim() : 'ゆっくり・まったり';
-    const wishes = [...document.querySelectorAll('#wishes .chip.active')]
-      .map(chip => chip.textContent.trim());
-    const plan = plans[vibe] || plans['ゆっくり・まったり'];
-
-    const toMinutes = value => {
-      const [hours, minutes] = value.split(':').map(Number);
-      return hours * 60 + minutes;
-    };
-    const startMin = toMinutes(start);
-    const endMin = toMinutes(end);
-    const offsets = [0, 0.25, 0.55, 0.8];
-    const stops = document.querySelectorAll('#result .stop');
-
-    stops.forEach((stop, index) => {
-      const minute = Math.round(
-        (startMin + (endMin - startMin) * offsets[index]) / 5
-      ) * 5;
-      const time = String(Math.floor(minute / 60) % 24).padStart(2, '0')
-        + ':' + String(minute % 60).padStart(2, '0');
-
-      stop.querySelector('.time').textContent = time;
-      stop.querySelector('b').textContent = plan[index][0];
-      stop.querySelector('p').textContent = plan[index][1];
-    });
-
-    document.getElementById('resultTitle').textContent = area + 'で' + vibe + 'デート';
-    document.getElementById('resultMeta').textContent =
-      '📍 ' + area + '発 ／ ' + transport + ' ／ ' + start + '〜' + end +
-      ' ／ こだわり：' + (wishes.join('・') || '特になし');
-    document.getElementById('budgetSummary').textContent =
-      budget.toLocaleString('ja-JP') + '円以内';
-    document.getElementById('budgetTotal').textContent =
-      budget.toLocaleString('ja-JP') + '円以内';
-    const budgetParts = [
-      Math.round(budget * 0.20 / 100) * 100,
-      Math.round(budget * 0.15 / 100) * 100,
-      Math.round(budget * 0.45 / 100) * 100
-    ];
-    budgetParts.push(Math.max(0, budget - budgetParts.reduce((a, b) => a + b, 0)));
-    document.querySelectorAll('#budgetBreakdown > div:not(.budgetTotal) b').forEach((node, i) => {
-      node.textContent = budgetParts[i].toLocaleString('ja-JP') + '円';
-    });
-    document.getElementById('vibeSummary').textContent = vibe;
-    document.getElementById('resultIntro').textContent =
-      area + 'を出発地点に、' + vibe + 'の雰囲気を楽しめる流れにしました。';
-    const tips = [];
-    if (wishes.includes('人混み少なめ')) tips.push('混雑しやすい時間帯を避けて、落ち着ける場所を選ぶのがおすすめ。');
-    if (wishes.includes('雨でも楽しめる')) tips.push('雨予報なら、散策時間を屋内スポットやカフェに置き換えよう。');
-    if (wishes.includes('写真を撮りたい')) tips.push('景色や店内など、ふたりで写真を残せる時間も作ろう。');
-    if (wishes.includes('食べ歩きしたい')) tips.push('食べ歩きをするなら、昼食は軽めにしておくと楽しみやすいよ。');
-    if (wishes.includes('お金をかけすぎない')) tips.push('移動費と食事代を先に確保して、無料で楽しめる場所も組み合わせよう。');
-    document.getElementById('dateTip').textContent =
-      tips.join(' ') || '予定を詰め込みすぎず、ふたりのペースで楽しもう。';
-
-    const result = document.getElementById('result');
-    result.classList.add('show');
-    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const datePlan = generatePlanData(input);
+    renderPlan(datePlan, input);
   });
 });
-</script>
+
 </body>
 </html>
