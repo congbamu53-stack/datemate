@@ -285,10 +285,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 };
 
-const spots =
+const budgetType =
+  input.budget <= 5000 ? '節約' :
+  input.budget <= 10000 ? '標準' :
+  input.budget <= 15000 ? '充実' : '贅沢';
+    const budgetSpots = {
+  '節約': {
+    lunch: ['リーズナブルなランチ', 'ワンコインランチ'],
+    walk: ['無料で楽しめる公園', '街中の散歩スポット'],
+    cafe: ['リーズナブルなカフェ', '気軽に入れるカフェ'],
+    dinner: ['コスパの良い夕食', 'リーズナブルなレストラン']
+  },
+  '標準': {
+    lunch: ['人気のランチ店', '雰囲気のいいランチ'],
+    walk: ['定番のお出かけスポット', '景色のいい散歩コース'],
+    cafe: ['人気のおしゃれカフェ', '落ち着いたカフェ'],
+    dinner: ['雰囲気のいいレストラン', '人気のディナー店']
+  },
+  '充実': {
+    lunch: ['少し贅沢なランチ', '評判のレストランランチ'],
+    walk: ['景色を楽しめるスポット', '特別感のあるお出かけ先'],
+    cafe: ['こだわりのカフェ', 'ホテルカフェ'],
+    dinner: ['少し贅沢なディナー', '雰囲気のいいレストラン']
+  },
+  '贅沢': {
+    lunch: ['高級レストランのランチ', 'ホテルレストラン'],
+    walk: ['特別感のある観光スポット', '景色のいい展望スポット'],
+    cafe: ['ホテルラウンジ', '高級感のあるカフェ'],
+    dinner: ['記念日向けレストラン', 'ホテルディナー']
+  }
+};
+const baseSpots =
   areaSpots[input.area]?.[input.vibe] ||
   areaSpots['大阪'][input.vibe] ||
   areaSpots['大阪']['ゆっくり・まったり'];
+
+const budgetOptions = budgetSpots[budgetType];
+
+const spots = {
+  lunch: [...baseSpots.lunch, ...budgetOptions.lunch],
+  walk: [...baseSpots.walk, ...budgetOptions.walk],
+  cafe: [...baseSpots.cafe, ...budgetOptions.cafe],
+  dinner: [...baseSpots.dinner, ...budgetOptions.dinner]
+};
     const plans = {
       'ゆっくり・まったり': [
         ['🍴', '落ち着いたランチ', '静かなお店でゆっくり食事。'],
