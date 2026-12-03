@@ -334,25 +334,18 @@ if (missingIds.length > 0) {
       breakdown.appendChild(row);
     });
 
-    const totalRow = document.createElement('div');
-    totalRow.className = 'budgetTotal';
+   const totalRow = document.createElement('div');
+   totalRow.className = 'budgetTotal';
 
-    const totalName = document.createElement('span');
-    totalName.textContent = '合計目安';
+  const totalName = document.createElement('span');
+  totalName.textContent = '合計目安';
 
-    const totalPrice = document.createElement('b');
-    totalPrice.textContent =
-      budget.total.toLocaleString('ja-JP') + '円';
+  const totalPrice = document.createElement('b');
+  totalPrice.id = 'budgetTotal';
+  totalPrice.textContent = budget.total.toLocaleString('ja-JP') + '円';
 
-    totalRow.append(totalName, totalPrice);
-    breakdown.appendChild(totalRow);
-
-    const budgetTotalElement = document.querySelector('#budgetTotal');
-
-if (budgetTotalElement) {
-  budgetTotalElement.textContent =
-    budget.total.toLocaleString('ja-JP') + '円';
-}
+totalRow.append(totalName, totalPrice);
+breakdown.appendChild(totalRow);
 
     document.getElementById('dateTip').textContent =
       data.advice.join(' ') ||
