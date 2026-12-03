@@ -37,6 +37,14 @@ input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fce5ed}
 .tipBox{background:#f7fbf8;border:1px solid #e3eee7;border-radius:14px;padding:13px;margin-top:15px}
 .tipBox b{font-size:12px;color:var(--green)}
 .tipBox p{font-size:12px;color:#63756b;line-height:1.7;margin:5px 0 0}
+.stopInfo{flex:1;min-width:0}
+.stopInfo small{display:block;color:#9b9299;font-size:10px;margin-top:6px}
+.budgetBreakdown{border:1px solid var(--line);border-radius:14px;padding:4px 13px}
+.budgetBreakdown>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.budgetBreakdown>div:last-child{border-bottom:0}
+.budgetBreakdown span{color:var(--muted)}
+.budgetBreakdown .budgetTotal{font-weight:800;font-size:13px}
+.budgetBreakdown .budgetTotal span{color:var(--ink)}
 
 .resultHead{background:linear-gradient(120deg,#fff0f5,#fff8fa);border-radius:16px;padding:16px;margin-bottom:13px}
 .resultHead small{color:#a65d78;font-weight:700}.resultHead strong{display:block;font-size:25px;margin-top:4px}
@@ -103,10 +111,20 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
     <div class="summaryCard"><small>プランの雰囲気</small><b id="vibeSummary">のんびり</b></div>
   </div>
   <h3 class="resultSectionTitle">当日のスケジュール</h3>
-  <div class="stop"><div class="time">12:00</div><div class="stopIcon">🍴</div><div><b>ゆったりランチ</b><p>落ち着いて話せるお店で、まずはお昼ごはん。</p></div></div>
-  <div class="stop"><div class="time">14:00</div><div class="stopIcon">🌿</div><div><b>公園や街を散策</b><p>景色を楽しみながら、ふたりのペースで散歩。</p></div></div>
-  <div class="stop"><div class="time">16:00</div><div class="stopIcon">☕</div><div><b>カフェでひと休み</b><p>歩き疲れたらカフェでゆっくり休憩。</p></div></div>
-  <div class="stop"><div class="time">18:00</div><div class="stopIcon">🌙</div><div><b>夜ごはん</b><p>予算に合わせて夕食。帰りやすい場所を選ぼう。</p></div></div>
+  <div id="scheduleList">
+    <div class="stop"><div class="time">12:00</div><div class="stopIcon">🍴</div><div class="stopInfo"><b>ゆったりランチ</b><p>落ち着いて話せるお店で、まずはお昼ごはん。</p><small>滞在：約90分 · 移動：約15分</small></div></div>
+    <div class="stop"><div class="time">14:00</div><div class="stopIcon">🌿</div><div class="stopInfo"><b>公園や街を散策</b><p>景色を楽しみながら、ふたりのペースで散歩。</p><small>滞在：約90分 · 移動：約10分</small></div></div>
+    <div class="stop"><div class="time">16:00</div><div class="stopIcon">☕</div><div class="stopInfo"><b>カフェでひと休み</b><p>歩き疲れたらカフェでゆっくり休憩。</p><small>滞在：約60分 · 移動：約15分</small></div></div>
+    <div class="stop"><div class="time">18:00</div><div class="stopIcon">🌙</div><div class="stopInfo"><b>夜ごはん</b><p>予算に合わせて夕食。帰りやすい場所を選ぼう。</p><small>滞在：約90分</small></div></div>
+  </div>
+  <h3 class="resultSectionTitle">予算の内訳（2人分の目安）</h3>
+  <div class="budgetBreakdown" id="budgetBreakdown">
+    <div><span>ランチ</span><b>2,000円</b></div>
+    <div><span>カフェ</span><b>1,500円</b></div>
+    <div><span>夕食</span><b>4,500円</b></div>
+    <div><span>交通費・その他</span><b>2,000円</b></div>
+    <div class="budgetTotal"><span>合計目安</span><b id="budgetTotal">10,000円</b></div>
+  </div>
   <div class="tipBox"><b>♡ DateMateからのひとこと</b><p id="dateTip">予定を詰め込みすぎず、ふたりのペースで楽しもう。</p></div>
   <button class="primary" type="button" onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">条件を変更する ♡</button>
 </section>
@@ -211,6 +229,17 @@ document.addEventListener('DOMContentLoaded', () => {
       ' ／ こだわり：' + (wishes.join('・') || '特になし');
     document.getElementById('budgetSummary').textContent =
       budget.toLocaleString('ja-JP') + '円以内';
+    document.getElementById('budgetTotal').textContent =
+      budget.toLocaleString('ja-JP') + '円以内';
+    const budgetParts = [
+      Math.round(budget * 0.20 / 100) * 100,
+      Math.round(budget * 0.15 / 100) * 100,
+      Math.round(budget * 0.45 / 100) * 100
+    ];
+    budgetParts.push(Math.max(0, budget - budgetParts.reduce((a, b) => a + b, 0)));
+    document.querySelectorAll('#budgetBreakdown > div:not(.budgetTotal) b').forEach((node, i) => {
+      node.textContent = budgetParts[i].toLocaleString('ja-JP') + '円';
+    });
     document.getElementById('vibeSummary').textContent = vibe;
     document.getElementById('resultIntro').textContent =
       area + 'を出発地点に、' + vibe + 'の雰囲気を楽しめる流れにしました。';
