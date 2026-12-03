@@ -344,8 +344,12 @@ if (missingIds.length > 0) {
     totalRow.append(totalName, totalPrice);
     breakdown.appendChild(totalRow);
 
-    document.getElementById('budgetTotal').textContent =
-      budget.total.toLocaleString('ja-JP') + '円';
+    const budgetTotalElement = document.querySelector('#budgetTotal');
+
+if (budgetTotalElement) {
+  budgetTotalElement.textContent =
+    budget.total.toLocaleString('ja-JP') + '円';
+}
 
     document.getElementById('dateTip').textContent =
       data.advice.join(' ') ||
