@@ -153,6 +153,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // サンプルプランを作成する関数
   // 将来はこの部分をAIからのデータ取得に置き換える
   function generatePlanData(input) {
+    const areaSpots = {
+  '大阪': {
+    lunch: ['グランフロント大阪周辺のランチ', '中之島周辺のランチ'],
+    walk: ['大阪城公園', '中之島公園'],
+    cafe: ['梅田のカフェ', '北浜のおしゃれカフェ'],
+    dinner: ['梅田のレストラン', '難波のレストラン']
+  }
+};
+
+const spots = areaSpots[input.area] || areaSpots['大阪'];
     const plans = {
       'ゆっくり・まったり': [
         ['🍴', '落ち着いたランチ', '静かなお店でゆっくり食事。'],
@@ -186,7 +196,16 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     };
 
-    const plan = plans[input.vibe] || plans['ゆっくり・まったり'];
+    const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((item, index) => {
+  const spotNames = [spots.lunch, spots.walk, spots.cafe, spots.dinner];
+  const spotList = spotNames[index];
+
+  return [
+    item[0],
+    spotList[Math.floor(Math.random() * spotList.length)],
+    item[2]
+  ];
+});
 
     const toMinutes = value => {
       const [h, m] = value.split(':').map(Number);
