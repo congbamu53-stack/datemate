@@ -127,6 +127,18 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
   </div>
   <div class="tipBox"><b>♡ DateMateからのひとこと</b><p id="dateTip">予定を詰め込みすぎず、ふたりのペースで楽しもう。</p></div>
   <button class="primary" type="button" onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">条件を変更する ♡</button>
+<button class="primary" type="button"
+  onclick="document.getElementById('spotSearch').scrollIntoView({behavior:'smooth'})">
+  もっとお店を探す ♡
+</button>
+<div id="spotSearch" class="panel" style="margin-top:20px;">
+  <h2>もっとお店を探す ♡</h2>
+  <p class="sub">気になるお店を見つけて、デートプランを充実させよう。</p>
+
+  <div id="spotSearchResults">
+    <p>ここにおすすめのお店が表示されます。</p>
+  </div>
+</div>
 </section>
 <footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
 </div>
@@ -394,7 +406,10 @@ const budgetSpotsByArea = {
       dinner: ['KICHIRI 天王寺', '焼肉ぶんご大阪 天王寺店']
     }
   }
-};    
+};
+
+window.dateMateSpotOptions = budgetSpotsByArea;
+    
 const baseSpots =
   areaSpots[input.area]?.[input.vibe] ||
   areaSpots['大阪'][input.vibe] ||
