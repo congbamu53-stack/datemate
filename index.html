@@ -315,6 +315,34 @@ const budgetType =
     dinner: ['記念日向けレストラン', 'ホテルディナー']
   }
 };
+const budgetSpotsByArea = {
+  '梅田': {
+    '節約': {
+      lunch: ['PIETRO A DAY SOUP SHOP&CAFÉ', 'フランダース・テイル ハービスPLAZA梅田'],
+      walk: ['うめきた公園', '中之島公園'],
+      cafe: ['PALM Cafe&Creperie 茶屋町', 'DEAN & DELUCA グランフロント大阪店'],
+      dinner: ['フランダース・テイル ハービスPLAZA梅田', 'PIETRO A DAY SOUP SHOP&CAFÉ']
+    },
+    '標準': {
+      lunch: ['24/7 Cafe Apartment Umeda', '茶屋町 ファクトリーカフェ'],
+      walk: ['グランフロント大阪周辺', '中之島公園'],
+      cafe: ['PALM Cafe&Creperie 茶屋町', 'DEAN & DELUCA グランフロント大阪店'],
+      dinner: ['茶屋町 ファクトリーカフェ', '路地裏イタリアン ミモザ 梅田店']
+    },
+    '充実': {
+      lunch: ['茶屋町 ファクトリーカフェ', 'MYPLACE（ヒルトン大阪）'],
+      walk: ['梅田スカイビル周辺', 'グランフロント大阪周辺'],
+      cafe: ['MYPLACE（ヒルトン大阪）', 'PALM Cafe&Creperie 茶屋町'],
+      dinner: ['路地裏イタリアン ミモザ 梅田店', '茶屋町 ファクトリーカフェ']
+    },
+    '贅沢': {
+      lunch: ['MYPLACE（ヒルトン大阪）', '茶屋町 ファクトリーカフェ'],
+      walk: ['梅田スカイビル周辺', 'グランフロント大阪周辺'],
+      cafe: ['MYPLACE（ヒルトン大阪）', 'ホテルラウンジ'],
+      dinner: ['ヒルトン大阪のレストラン', '路地裏イタリアン ミモザ 梅田店']
+    }
+  }
+};    
 const baseSpots =
   areaSpots[input.area]?.[input.vibe] ||
   areaSpots['大阪'][input.vibe] ||
@@ -322,11 +350,15 @@ const baseSpots =
 
 const budgetOptions = budgetSpots[budgetType];
 
+const areaBudgetOptions =
+  budgetSpotsByArea[input.area]?.[budgetType] ||
+  budgetSpots[budgetType];
+
 const spots = {
-  lunch: [...baseSpots.lunch, ...budgetOptions.lunch],
-  walk: [...baseSpots.walk, ...budgetOptions.walk],
-  cafe: [...baseSpots.cafe, ...budgetOptions.cafe],
-  dinner: [...baseSpots.dinner, ...budgetOptions.dinner]
+  lunch: areaBudgetOptions.lunch,
+  walk: areaBudgetOptions.walk,
+  cafe: areaBudgetOptions.cafe,
+  dinner: areaBudgetOptions.dinner
 };
     const plans = {
       'ゆっくり・まったり': [
