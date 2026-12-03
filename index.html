@@ -322,13 +322,23 @@ const spots =
       ]
     };
 
+const usedSpots = [];
+
 const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((item, index) => {
   const spotNames = [spots.lunch, spots.walk, spots.cafe, spots.dinner];
   const spotList = spotNames[index];
 
+  const availableSpots = spotList.filter(spot => !usedSpots.includes(spot));
+
+  const choices = availableSpots.length > 0 ? availableSpots : spotList;
+
+  const selectedSpot = choices[Math.floor(Math.random() * choices.length)];
+
+  usedSpots.push(selectedSpot);
+
   return [
     item[0],
-    spotList[Math.floor(Math.random() * spotList.length)],
+    selectedSpot,
     item[2]
   ];
 });
