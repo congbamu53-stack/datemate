@@ -238,7 +238,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // データを画面に表示する関数
-  function renderPlan(data, input) {
+  function renderPlan(data, input) {const requiredIds = [
+  'resultTitle',
+  'resultIntro',
+  'resultMeta',
+  'budgetSummary',
+  'vibeSummary',
+  'scheduleList'
+];
+
+const missingIds = requiredIds.filter(
+  id => !document.getElementById(id)
+);
+
+if (missingIds.length > 0) {
+  alert('見つからないHTMLのID：' + missingIds.join(', '));
+  return;
+}
     document.getElementById('resultTitle').textContent = data.title;
     document.getElementById('resultIntro').textContent = data.summary;
 
