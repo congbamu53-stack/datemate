@@ -623,12 +623,29 @@ places.forEach(place => {
   name.style.display = 'block';
   name.style.fontSize = '15px';
 
-  const note = document.createElement('small');
-  note.textContent = '登録済みサンプル候補・詳細情報は未確認';
-  note.style.display = 'block';
-  note.style.marginTop = '6px';
-  note.style.color = '#817983';
+const note = document.createElement('small');
 
+const categoryNames = {
+  lunch: '🍴 ランチ',
+  walk: '🌿 お出かけスポット',
+  cafe: '☕ カフェ',
+  dinner: '🌙 ディナー'
+};
+
+note.textContent =
+  'ジャンル：' + (categoryNames[category] || 'その他') +
+  '　｜　設定予算帯：' + budgetType;
+
+note.style.display = 'block';
+note.style.marginTop = '8px';
+note.style.color = '#817983';
+note.style.fontSize = '11px';
+
+const disclaimer = document.createElement('small');
+disclaimer.textContent = 'サンプル候補・実際の料金や営業状況は未確認';
+disclaimer.style.display = 'block';
+disclaimer.style.marginTop = '5px';
+disclaimer.style.color = '#9b9299';
   const link = document.createElement('a');
   link.href = 'https://www.google.com/maps/search/?api=1&query='
     + encodeURIComponent(place + ' ' + area);
@@ -640,7 +657,7 @@ places.forEach(place => {
   link.style.color = '#c66f8e';
   link.style.fontSize = '13px';
 
-  card.replaceChildren(name, note, link);
+  card.replaceChildren(name, note, disclaimer, link);
   results.appendChild(card);
 });
   }
