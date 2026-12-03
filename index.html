@@ -140,7 +140,17 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
   </div>
 </div>
 </section>
-<footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
+<section class="panel" id="spotListScreen" style="display:none; margin-top:18px;">
+  <button type="button" class="chip" id="backToPlan">← プランに戻る</button>
+
+  <h2 id="spotListTitle" style="margin-top:20px;">お店を探す ♡</h2>
+  <p class="sub" id="spotListDescription">
+    気になるお店を探してみよう。
+  </p>
+
+  <div id="spotListResults"></div>
+</section>
+  <footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
 </div>
 
 <script>
@@ -552,6 +562,65 @@ const transport = input.budget - lunch - cafe - dinner;
   }
 
   // データを画面に表示する関数
+  // お店一覧画面を表示する
+function openSpotList(category, input) {
+  const area = input.area;
+  const budget = input.budget;
+
+  const budgetType =
+    budget <= 5000 ? '節約' :
+    budget <= 10000 ? '標準' :
+    budget <= 15000 ? '充実' : '贅沢';
+
+  const options = window.dateMateSpotOptions?.[area]?.[budgetType];
+
+  const titles = {
+    lunch: '🍴 ランチのお店',
+    walk: '🌿 お出かけスポット',
+    cafe: '☕ カフェ',
+    dinner: '🌙 ディナーのお店'
+  };
+
+  const results = document.getElementById('spotListResults');
+  results.replaceChildren();
+
+  document.getElementById('spotListTitle').textContent =
+    titles[category] || 'おすすめスポット';
+
+  document.getElementById('spotListDescription').textContent =
+    area + '・予算' + budget.toLocaleString('ja-JP') + '円以内の候補';
+
+  const places = options?.[category] || [];
+
+  if (places.length === 0) {
+    results.textContent = 'この条件のお店は、まだ登録されていません。';
+  } else {
+    places.forEach(place => {
+      const card = document.createElement('div');
+      card.className = 'summaryCard';
+      card.style.marginBottom = '10px';
+      card.textContent = place;
+      results.appendChild(card);
+    });
+  }
+
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('spotListScreen').style.display = 'block';
+  document.getElementById('spotListScreen').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+// プラン画面に戻る
+document.getElementById('backToPlan').addEventListener('click', () => {
+  document.getElementById('spotListScreen').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+});
   function renderPlan(data, input) {const requiredIds = [
   'resultTitle',
   'resultIntro',
@@ -583,39 +652,48 @@ const missingIds = requiredIds.filter(
     document.getElementById('vibeSummary').textContent = input.vibe;
 
     // スケジュール表示
-    const scheduleList = document.getElementById('scheduleList');
-    scheduleList.replaceChildren();
+const scheduleList = document.getElementById('scheduleList');
+scheduleList.replaceChildren();
 
-    data.schedule.forEach(stop => {
-      const item = document.createElement('div');
-      item.className = 'stop';
+data.schedule.forEach((stop, index) => {
+  const category = ['lunch', 'walk', 'cafe', 'dinner'][index];
 
-      const time = document.createElement('div');
-      time.className = 'time';
-      time.textContent = stop.time;
+  const item = document.createElement('div');
+  item.className = 'stop';
+  item.style.cursor = 'pointer';
 
-      const icon = document.createElement('div');
-      icon.className = 'stopIcon';
-      icon.textContent = stop.icon;
+  const time = document.createElement('div');
+  time.className = 'time';
+  time.textContent = stop.time;
 
-      const info = document.createElement('div');
-      info.className = 'stopInfo';
+  const icon = document.createElement('div');
+  icon.className = 'stopIcon';
+  icon.textContent = stop.icon;
 
-      const name = document.createElement('b');
-      name.textContent = stop.place;
+  const info = document.createElement('div');
+  info.className = 'stopInfo';
 
-      const description = document.createElement('p');
-      description.textContent = stop.activity;
+  const name = document.createElement('b');
+  name.textContent = stop.place;
 
-      const detail = document.createElement('small');
-      detail.textContent =
-        '滞在：' + stop.stay +
-        (stop.travel ? ' · ' + stop.travel : '');
+  const description = document.createElement('p');
+  description.textContent = stop.activity;
 
-      info.append(name, description, detail);
-      item.append(time, icon, info);
-      scheduleList.appendChild(item);
-    });
+  const detail = document.createElement('small');
+  detail.textContent =
+    '滞在：' + stop.stay +
+    (stop.travel ? ' · ' + stop.travel : '') +
+    '　｜　タップしてお店を探す';
+
+  info.append(name, description, detail);
+  item.append(time, icon, info);
+
+  item.addEventListener('click', () => {
+    openSpotList(category, input);
+  });
+
+  scheduleList.appendChild(item);
+});
 
     // 予算表示
     const budget = data.budget;
