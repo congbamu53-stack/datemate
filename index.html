@@ -372,11 +372,32 @@ const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((it
       };
     });
 
-    const lunch = Math.round(input.budget * 0.20 / 100) * 100;
-    const cafe = Math.round(input.budget * 0.15 / 100) * 100;
-    const dinner = Math.round(input.budget * 0.45 / 100) * 100;
-    const transport = input.budget - lunch - cafe - dinner;
+let lunchRate;
+let cafeRate;
+let dinnerRate;
 
+if (input.budget <= 5000) {
+  lunchRate = 0.25;
+  cafeRate = 0.10;
+  dinnerRate = 0.35;
+} else if (input.budget <= 10000) {
+  lunchRate = 0.25;
+  cafeRate = 0.15;
+  dinnerRate = 0.40;
+} else if (input.budget <= 15000) {
+  lunchRate = 0.25;
+  cafeRate = 0.15;
+  dinnerRate = 0.45;
+} else {
+  lunchRate = 0.25;
+  cafeRate = 0.15;
+  dinnerRate = 0.50;
+}
+
+const lunch = Math.round(input.budget * lunchRate / 100) * 100;
+const cafe = Math.round(input.budget * cafeRate / 100) * 100;
+const dinner = Math.round(input.budget * dinnerRate / 100) * 100;
+const transport = input.budget - lunch - cafe - dinner;
     return {
       title: input.area + 'で' + input.vibe + 'デート',
       summary: input.area + 'を出発地点にしたデートプランです。',
