@@ -359,8 +359,13 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const datePlan = generatePlanData(input);
-    renderPlan(datePlan, input);
+    try {
+  const datePlan = generatePlanData(input);
+  renderPlan(datePlan, input);
+} catch (error) {
+  alert('エラーが発生しました：' + error.message);
+  console.error(error);
+    }
   });
 });
 </script>
