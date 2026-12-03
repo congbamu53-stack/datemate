@@ -572,7 +572,34 @@ function openSpotList(category, input) {
     budget <= 10000 ? '標準' :
     budget <= 15000 ? '充実' : '贅沢';
 
-  const options = window.dateMateSpotOptions?.[area]?.[budgetType];
+ const areaOptions = window.dateMateSpotOptions?.[area]?.[budgetType];
+
+const options = areaOptions || (
+  area === '大阪'
+    ? {
+        lunch: [
+          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.lunch || []),
+          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.lunch || []),
+          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.lunch || [])
+        ],
+        walk: [
+          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.walk || []),
+          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.walk || []),
+          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.walk || [])
+        ],
+        cafe: [
+          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.cafe || []),
+          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.cafe || []),
+          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.cafe || [])
+        ],
+        dinner: [
+          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.dinner || []),
+          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.dinner || []),
+          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.dinner || [])
+        ]
+      }
+    : null
+);
 
   const titles = {
     lunch: '🍴 ランチのお店',
