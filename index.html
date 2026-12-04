@@ -752,27 +752,40 @@ const spots = {
         ['💐', '記念日ディナー', '特別な雰囲気で夕食。']
       ]
     };
-
 const usedSpots = [];
 
 const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((item, index) => {
-  const spotNames = [spots.lunch, spots.walk, spots.cafe, spots.dinner];
-  const spotList = spotNames[index];
+  const category = ['lunch', 'walk', 'cafe', 'dinner'][index];
 
-  const availableSpots = spotList.filter(spot => !usedSpots.includes(spot));
+  const vibeKeywords = {
+    'ゆっくり・まったり': ['カフェ', '公園', '庭園', '落ち着', 'ラウンジ'],
+    'アクティブ': ['体験', '遊', 'スポーツ', '展望台', '食べ歩き'],
+    'おしゃれ': ['カフェ', 'おしゃれ', 'レストラン', '写真', 'テラス'],
+    '自然・散歩': ['公園', '庭園', '自然', '川', '散歩'],
+    '特別な日': ['ホテル', '高級', 'ダイニング', '展望台', 'ラウンジ']
+  };
 
-  const choices = availableSpots.length > 0 ? availableSpots : spotList;
+  const keywords = vibeKeywords[input.vibe] || [];
+  const spotList = spots[category] || [];
+
+  const matchedSpots = spotList.filter(spot =>
+    keywords.some(keyword => spot.includes(keyword))
+  );
+
+  const availableSpots = (matchedSpots.length > 0 ? matchedSpots : spotList)
+    .filter(spot => !usedSpots.includes(spot));
+
+  const choices = availableSpots.length > 0
+    ? availableSpots
+    : (matchedSpots.length > 0 ? matchedSpots : spotList);
 
   const selectedSpot = choices[Math.floor(Math.random() * choices.length)];
 
   usedSpots.push(selectedSpot);
 
-  return [
-    item[0],
-    selectedSpot,
-    item[2]
-  ];
+  return [item[0], selectedSpot, item[2]];
 });
+
 
     const toMinutes = value => {
       const [h, m] = value.split(':').map(Number);
