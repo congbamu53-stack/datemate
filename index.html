@@ -581,8 +581,31 @@ function openSpotList(category, input) {
 
   // お店の一覧を表示する関数
   function showPlaces(selectedArea) {
-    const options =
-      window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
+
+const allOptions =
+  window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
+
+const allPlaces = allOptions?.[category] || [];
+
+const vibeKeywords = {
+  'ゆっくり・まったり': ['公園', 'カフェ', 'ホテル'],
+  'アクティブ': ['体験', 'アクティビティ', '散策'],
+  'おしゃれ': ['カフェ', 'イタリアン', 'ホテル'],
+  '自然・散歩': ['公園', '川沿い', 'てんしば'],
+  '特別な日': ['ホテル', 'レストラン', 'ラウンジ']
+};
+
+const keywords = vibeKeywords[input.vibe] || [];
+
+const filteredPlaces = allPlaces.filter(place =>
+  keywords.some(keyword => place.includes(keyword))
+);
+
+const options = {
+  [category]: filteredPlaces.length > 0
+    ? filteredPlaces
+    : allPlaces
+};
 
     let list = results.querySelector('#placeResults');
 
