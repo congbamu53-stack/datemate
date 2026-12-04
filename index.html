@@ -720,6 +720,50 @@ const spots = {
   cafe: areaBudgetOptions.cafe,
   dinner: areaBudgetOptions.dinner
 };
+
+const vibeSpotKeywords = {
+  'ゆっくり・まったり': {
+    lunch: ['カフェ', 'レストラン', 'ダイニング'],
+    walk: ['公園', '庭園', '散歩'],
+    cafe: ['カフェ', 'ラウンジ'],
+    dinner: ['レストラン', 'ダイニング', 'ホテル']
+  },
+  'アクティブ': {
+    lunch: ['食べ歩き', 'フード', '飲食店'],
+    walk: ['展望台', '公園', '観光'],
+    cafe: ['カフェ'],
+    dinner: ['レストラン', '飲食店']
+  },
+  'おしゃれ': {
+    lunch: ['ブラッスリー', 'レストラン', 'ダイニング'],
+    walk: ['展望台', '公園', '庭園'],
+    cafe: ['カフェ', 'ラウンジ'],
+    dinner: ['レストラン', 'ダイニング', 'ホテル']
+  },
+  '自然・散歩': {
+    lunch: ['公園', 'テラス', 'レストラン'],
+    walk: ['公園', '庭園', '四天王寺'],
+    cafe: ['カフェ'],
+    dinner: ['レストラン', '飲食店']
+  },
+  '特別な日': {
+    lunch: ['ホテル', 'ダイニング', 'レストラン'],
+    walk: ['展望台', '庭園', '観光'],
+    cafe: ['ラウンジ', 'ホテル', 'カフェ'],
+    dinner: ['ホテル', 'ダイニング', 'レストラン']
+  }
+};
+
+const vibeSpots = {};
+
+Object.keys(spots).forEach(category => {
+  const keywords = vibeSpotKeywords[input.vibe]?.[category] || [];
+  const matched = spots[category].filter(spot =>
+    keywords.some(keyword => spot.includes(keyword))
+  );
+
+  vibeSpots[category] = matched.length > 0 ? matched : spots[category];
+});
     const plans = {
       'ゆっくり・まったり': [
         ['🍴', '落ち着いたランチ', '静かなお店でゆっくり食事。'],
@@ -766,7 +810,7 @@ const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((it
   };
 
   const keywords = vibeKeywords[input.vibe] || [];
-  const spotList = spots[category] || [];
+  const spotList = vibeSpots[category] || spots[category] || [];
 
   const matchedSpots = spotList.filter(spot =>
     keywords.some(keyword => spot.includes(keyword))
