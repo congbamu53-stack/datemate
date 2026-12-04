@@ -553,6 +553,7 @@ const transport = input.budget - lunch - cafe - dinner;
 
   // データを画面に表示する関数
   // お店一覧画面を表示する
+
 function openSpotList(category, input) {
   const area = input.area;
   const budget = input.budget;
@@ -561,35 +562,6 @@ function openSpotList(category, input) {
     budget <= 5000 ? '節約' :
     budget <= 10000 ? '標準' :
     budget <= 15000 ? '充実' : '贅沢';
-
- const areaOptions = window.dateMateSpotOptions?.[area]?.[budgetType];
-
-const options = areaOptions || (
-  area === '大阪'
-    ? {
-        lunch: [
-          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.lunch || []),
-          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.lunch || []),
-          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.lunch || [])
-        ],
-        walk: [
-          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.walk || []),
-          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.walk || []),
-          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.walk || [])
-        ],
-        cafe: [
-          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.cafe || []),
-          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.cafe || []),
-          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.cafe || [])
-        ],
-        dinner: [
-          ...(window.dateMateSpotOptions?.['梅田']?.[budgetType]?.dinner || []),
-          ...(window.dateMateSpotOptions?.['難波']?.[budgetType]?.dinner || []),
-          ...(window.dateMateSpotOptions?.['天王寺']?.[budgetType]?.dinner || [])
-        ]
-      }
-    : null
-);
 
   const titles = {
     lunch: '🍴 ランチのお店',
@@ -607,59 +579,119 @@ const options = areaOptions || (
   document.getElementById('spotListDescription').textContent =
     area + '・予算' + budget.toLocaleString('ja-JP') + '円以内の候補';
 
-  const places = options?.[category] || [];
+  // お店の一覧を表示する関数
+  function showPlaces(selectedArea) {
+    const options =
+      window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
 
-  if (places.length === 0) {
-    results.textContent = 'この条件のお店は、まだ登録されていません。';
+    let list = results.querySelector('#placeResults');
+
+    if (!list) {
+      list = document.createElement('div');
+      list.id = 'placeResults';
+      results.appendChild(list);
+    }
+
+    list.replaceChildren();
+
+    const places = options?.[category] || [];
+
+    if (places.length === 0) {
+      list.textContent = 'この条件のお店は、まだ登録されていません。';
+      return;
+    }
+
+    places.forEach(place => {
+      const card = document.createElement('div');
+      card.className = 'summaryCard';
+      card.style.marginBottom = '12px';
+      card.style.padding = '16px';
+
+      const name = document.createElement('b');
+      name.textContent = place;
+      name.style.display = 'block';
+      name.style.fontSize = '15px';
+
+      const note = document.createElement('small');
+
+      const categoryNames = {
+        lunch: '🍴 ランチ',
+        walk: '🌿 お出かけスポット',
+        cafe: '☕ カフェ',
+        dinner: '🌙 ディナー'
+      };
+
+      note.textContent =
+        'エリア：' + selectedArea +
+        '　｜　ジャンル：' + (categoryNames[category] || 'その他') +
+        '　｜　設定予算帯：' + budgetType;
+
+      note.style.display = 'block';
+      note.style.marginTop = '8px';
+      note.style.color = '#817983';
+      note.style.fontSize = '11px';
+
+      const disclaimer = document.createElement('small');
+      disclaimer.textContent =
+        'サンプル候補・実際の料金や営業状況は未確認';
+      disclaimer.style.display = 'block';
+      disclaimer.style.marginTop = '5px';
+      disclaimer.style.color = '#9b9299';
+
+      const link = document.createElement('a');
+      link.href =
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(place + ' ' + selectedArea + ' 大阪');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Googleマップで探す →';
+      link.style.display = 'inline-block';
+      link.style.marginTop = '12px';
+      link.style.color = '#c66f8e';
+      link.style.fontSize = '13px';
+
+      card.replaceChildren(name, note, disclaimer, link);
+      list.appendChild(card);
+    });
+  }
+
+  // 大阪を選んだ場合はエリア選択を表示
+  if (area === '大阪') {
+    const areaTitle = document.createElement('p');
+    areaTitle.textContent = '📍 どのエリアで探す？';
+    areaTitle.style.fontWeight = 'bold';
+    areaTitle.style.margin = '16px 0 10px';
+
+    results.appendChild(areaTitle);
+
+    const areaButtons = document.createElement('div');
+    areaButtons.style.display = 'flex';
+    areaButtons.style.flexWrap = 'wrap';
+    areaButtons.style.gap = '8px';
+
+    ['梅田', '難波', '天王寺'].forEach(selectedArea => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = selectedArea;
+      button.className = 'chip';
+
+      button.addEventListener('click', () => {
+        showPlaces(selectedArea);
+
+        areaButtons.querySelectorAll('button').forEach(btn => {
+          btn.classList.toggle(
+            'active',
+            btn.textContent === selectedArea
+          );
+        });
+      });
+
+      areaButtons.appendChild(button);
+    });
+
+    results.appendChild(areaButtons);
   } else {
-places.forEach(place => {
-  const card = document.createElement('div');
-  card.className = 'summaryCard';
-  card.style.marginBottom = '12px';
-  card.style.padding = '16px';
-
-  const name = document.createElement('b');
-  name.textContent = place;
-  name.style.display = 'block';
-  name.style.fontSize = '15px';
-
-const note = document.createElement('small');
-
-const categoryNames = {
-  lunch: '🍴 ランチ',
-  walk: '🌿 お出かけスポット',
-  cafe: '☕ カフェ',
-  dinner: '🌙 ディナー'
-};
-
-note.textContent =
-  'ジャンル：' + (categoryNames[category] || 'その他') +
-  '　｜　設定予算帯：' + budgetType;
-
-note.style.display = 'block';
-note.style.marginTop = '8px';
-note.style.color = '#817983';
-note.style.fontSize = '11px';
-
-const disclaimer = document.createElement('small');
-disclaimer.textContent = 'サンプル候補・実際の料金や営業状況は未確認';
-disclaimer.style.display = 'block';
-disclaimer.style.marginTop = '5px';
-disclaimer.style.color = '#9b9299';
-  const link = document.createElement('a');
-  link.href = 'https://www.google.com/maps/search/?api=1&query='
-    + encodeURIComponent(place + ' ' + area);
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = 'Googleマップで探す →';
-  link.style.display = 'inline-block';
-  link.style.marginTop = '12px';
-  link.style.color = '#c66f8e';
-  link.style.fontSize = '13px';
-
-  card.replaceChildren(name, note, disclaimer, link);
-  results.appendChild(card);
-});
+    showPlaces(area);
   }
 
   document.getElementById('result').style.display = 'none';
@@ -669,6 +701,7 @@ disclaimer.style.color = '#9b9299';
     block: 'start'
   });
 }
+
 
 // プラン画面に戻る
 document.getElementById('backToPlan').addEventListener('click', () => {
