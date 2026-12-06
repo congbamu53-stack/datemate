@@ -1243,6 +1243,26 @@ breakdown.appendChild(totalRow);
     }
   });
 });
+  <div style="text-align:center; margin:20px;">
+  <button id="serverTestButton" type="button">
+    サーバー接続テスト
+  </button>
+  <p id="serverTestResult"></p>
+</div>
+
+<script>
+document.getElementById('serverTestButton').addEventListener('click', async () => {
+  const result = document.getElementById('serverTestResult');
+  result.textContent = '接続確認中...';
+
+  try {
+    const data = await window.dateMateApi.checkDateMateServer();
+    result.textContent = data.message;
+  } catch (error) {
+    result.textContent = '接続に失敗しました';
+  }
+});
+</script>
 </script>
   <script src="place.js"></script>
 </body>
