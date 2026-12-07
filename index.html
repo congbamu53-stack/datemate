@@ -1021,11 +1021,86 @@ function openSpotList(category, input) {
     sampleHeading.style.marginTop = '20px';
     list.appendChild(sampleHeading);
 
+
+  // お店の一覧を表示する関数
+  async function showPlaces(selectedArea) {
+    const list = document.createElement('div');
+    list.id = 'placeResults';
+
+    results.querySelector('#placeResults')?.remove();
+    results.appendChild(list);
+
+    const loading = document.createElement('p');
+    loading.textContent = 'お店を検索しています…';
+    list.appendChild(loading);
+
+    const categoryKeywords = {
+      lunch: 'レストラン ランチ',
+      walk: '観光スポット 公園',
+      cafe: 'カフェ',
+      dinner: 'レストラン'
+    };
+
+    let realPlaces = [];
+
+    try {
+      if (window.dateMateApi?.searchPlaces) {
+        realPlaces = await window.dateMateApi.searchPlaces(
+          categoryKeywords[category] || 'お店',
+          selectedArea + ' 大阪'
+        );
+      }
+    } catch (error) {
+      console.error('店舗検索エラー:', error);
+    }
+
+    list.replaceChildren();
+
+    const heading = document.createElement('p');
+    heading.textContent = '📍 検索で見つかった候補';
+    heading.style.fontWeight = 'bold';
+    list.appendChild(heading);
+
+    if (realPlaces.length === 0) {
+      const message = document.createElement('p');
+      message.textContent = '検索結果がありませんでした。サンプル候補を確認してね。';
+      list.appendChild(message);
+    }
+
+    realPlaces.forEach(place => {
+      const card = document.createElement('div');
+      card.className = 'summaryCard';
+
+      const name = document.createElement('b');
+      name.textContent = place.name;
+
+      const address = document.createElement('small');
+      address.textContent = place.address;
+
+      const link = document.createElement('a');
+      link.href = place.mapUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Googleマップで見る →';
+
+      card.append(name, address, link);
+      list.appendChild(card);
+    });
+
+    const allOptions =
+      window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
+
+    const allPlaces = allOptions?.[category] || [];
+
+    const sampleHeading = document.createElement('p');
+    sampleHeading.textContent = '参考用のサンプル候補';
+    sampleHeading.style.fontWeight = 'bold';
+    sampleHeading.style.marginTop = '20px';
+    list.appendChild(sampleHeading);
+
     allPlaces.forEach(place => {
       const card = document.createElement('div');
       card.className = 'summaryCard';
-      card.style.padding = '16px';
-      card.style.marginBottom = '12px';
 
       const name = document.createElement('b');
       name.textContent = place;
@@ -1037,44 +1112,8 @@ function openSpotList(category, input) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'Googleマップで探す →';
-      link.style.display = 'block';
-      link.style.marginTop = '10px';
 
       card.append(name, link);
-      list.appendChild(card);
-    });
-  }
-
-      note.textContent =
-        'エリア：' + selectedArea +
-        '　｜　ジャンル：' + (categoryNames[category] || 'その他') +
-        '　｜　設定予算帯：' + budgetType;
-
-      note.style.display = 'block';
-      note.style.marginTop = '8px';
-      note.style.color = '#817983';
-      note.style.fontSize = '11px';
-
-      const disclaimer = document.createElement('small');
-      disclaimer.textContent =
-        'サンプル候補・実際の料金や営業状況は未確認';
-      disclaimer.style.display = 'block';
-      disclaimer.style.marginTop = '5px';
-      disclaimer.style.color = '#9b9299';
-
-      const link = document.createElement('a');
-      link.href =
-        'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent(place + ' ' + selectedArea + ' 大阪');
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Googleマップで探す →';
-      link.style.display = 'inline-block';
-      link.style.marginTop = '12px';
-      link.style.color = '#c66f8e';
-      link.style.fontSize = '13px';
-
-      card.replaceChildren(name, note, disclaimer, link);
       list.appendChild(card);
     });
   }
