@@ -932,67 +932,118 @@ function openSpotList(category, input) {
   // お店の一覧を表示する関数
   function showPlaces(selectedArea) {
 
-const allOptions =
-  window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
 
-const allPlaces = allOptions?.[category] || [];
-
-const vibeKeywords = {
-  'ゆっくり・まったり': ['公園', 'カフェ', 'ホテル'],
-  'アクティブ': ['体験', 'アクティビティ', '散策'],
-  'おしゃれ': ['カフェ', 'イタリアン', 'ホテル'],
-  '自然・散歩': ['公園', '川沿い', 'てんしば'],
-  '特別な日': ['ホテル', 'レストラン', 'ラウンジ']
-};
-
-const keywords = vibeKeywords[input.vibe] || [];
-
-const filteredPlaces = allPlaces.filter(place =>
-  keywords.some(keyword => place.includes(keyword))
-);
-
-const options = {
-  [category]: filteredPlaces.length > 0
-    ? filteredPlaces
-    : allPlaces
-};
-
-    let list = results.querySelector('#placeResults');
+  // お店の一覧を表示する関数
+  async function showPlaces(selectedArea) {
+    const listId = 'placeResults';
+    let list = results.querySelector('#' + listId);
 
     if (!list) {
       list = document.createElement('div');
-      list.id = 'placeResults';
+      list.id = listId;
       results.appendChild(list);
     }
 
     list.replaceChildren();
 
-    const places = options?.[category] || [];
+    const loading = document.createElement('p');
+    loading.textContent = 'お店を検索しています…';
+    list.appendChild(loading);
 
-    if (places.length === 0) {
-      list.textContent = 'この条件のお店は、まだ登録されていません。';
-      return;
+    const categoryKeywords = {
+      lunch: 'レストラン ランチ',
+      walk: '観光スポット 公園',
+      cafe: 'カフェ',
+      dinner: 'レストラン'
+    };
+
+    let realPlaces = [];
+
+    try {
+      realPlaces = await window.dateMateApi.searchPlaces(
+        categoryKeywords[category] || 'お店',
+        selectedArea + ' 大阪'
+      );
+    } catch (error) {
+      console.error('店舗検索エラー:', error);
     }
 
-    places.forEach(place => {
+    list.replaceChildren();
+
+    const heading = document.createElement('p');
+    heading.textContent = '📍 検索で見つかった候補';
+    heading.style.fontWeight = 'bold';
+    list.appendChild(heading);
+
+    if (realPlaces.length === 0) {
+      const message = document.createElement('p');
+      message.textContent =
+        '検索結果がありませんでした。下のサンプル候補も確認してね。';
+      list.appendChild(message);
+    }
+
+    realPlaces.forEach(place => {
       const card = document.createElement('div');
       card.className = 'summaryCard';
-      card.style.marginBottom = '12px';
       card.style.padding = '16px';
+      card.style.marginBottom = '12px';
+
+      const name = document.createElement('b');
+      name.textContent = place.name;
+      name.style.display = 'block';
+
+      const address = document.createElement('small');
+      address.textContent = place.address;
+      address.style.display = 'block';
+      address.style.marginTop = '8px';
+
+      const link = document.createElement('a');
+      link.href = place.mapUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Googleマップで見る →';
+      link.style.display = 'inline-block';
+      link.style.marginTop = '10px';
+
+      card.append(name, address, link);
+      list.appendChild(card);
+    });
+
+    // 既存のサンプル候補も表示
+    const allOptions =
+      window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
+
+    const allPlaces = allOptions?.[category] || [];
+
+    const sampleHeading = document.createElement('p');
+    sampleHeading.textContent = '参考用のサンプル候補';
+    sampleHeading.style.fontWeight = 'bold';
+    sampleHeading.style.marginTop = '20px';
+    list.appendChild(sampleHeading);
+
+    allPlaces.forEach(place => {
+      const card = document.createElement('div');
+      card.className = 'summaryCard';
+      card.style.padding = '16px';
+      card.style.marginBottom = '12px';
 
       const name = document.createElement('b');
       name.textContent = place;
-      name.style.display = 'block';
-      name.style.fontSize = '15px';
 
-      const note = document.createElement('small');
+      const link = document.createElement('a');
+      link.href =
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(place + ' ' + selectedArea + ' 大阪');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Googleマップで探す →';
+      link.style.display = 'block';
+      link.style.marginTop = '10px';
 
-      const categoryNames = {
-        lunch: '🍴 ランチ',
-        walk: '🌿 お出かけスポット',
-        cafe: '☕ カフェ',
-        dinner: '🌙 ディナー'
-      };
+      card.append(name, link);
+      list.appendChild(card);
+    });
+  }
 
       note.textContent =
         'エリア：' + selectedArea +
