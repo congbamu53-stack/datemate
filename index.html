@@ -1158,7 +1158,54 @@ data.schedule.forEach((stop, index) => {
 
   scheduleList.appendChild(item);
 });
+// もっとお店を探すボタン
+document.getElementById('moreStoresSection')?.remove();
 
+const moreStoresSection = document.createElement('div');
+moreStoresSection.id = 'moreStoresSection';
+moreStoresSection.style.marginTop = '22px';
+
+const moreStoresTitle = document.createElement('h3');
+moreStoresTitle.className = 'resultSectionTitle';
+moreStoresTitle.textContent = 'もっとお店を探す ♡';
+
+const moreStoresDescription = document.createElement('p');
+moreStoresDescription.className = 'sub';
+moreStoresDescription.textContent =
+  '気になるジャンルを選んで、候補を見てみよう。';
+
+const categoryButtons = document.createElement('div');
+categoryButtons.style.display = 'flex';
+categoryButtons.style.flexWrap = 'wrap';
+categoryButtons.style.gap = '8px';
+
+const categories = [
+  ['🍴 ランチ', 'lunch'],
+  ['🌿 お出かけ', 'walk'],
+  ['☕ カフェ', 'cafe'],
+  ['🌙 ディナー', 'dinner']
+];
+
+categories.forEach(([label, category]) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'chip';
+  button.textContent = label;
+
+  button.addEventListener('click', () => {
+    openSpotList(category, input);
+  });
+
+  categoryButtons.appendChild(button);
+});
+
+moreStoresSection.append(
+  moreStoresTitle,
+  moreStoresDescription,
+  categoryButtons
+);
+
+scheduleList.insertAdjacentElement('afterend', moreStoresSection);
     // 予算表示
     const budget = data.budget;
     const breakdown = document.getElementById('budgetBreakdown');
