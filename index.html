@@ -1,84 +1,387 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DateMate | ふたりのデートを、もっと簡単に。</title>
-<style>
-:root{--ink:#302b32;--muted:#817983;--pink:#e985a7;--pink2:#fff0f5;--line:#f0e6eb;--bg:#fffafb;--green:#4d8067}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff4f7 0,#fffafb 390px);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:var(--ink)}
-.wrap{max-width:520px;margin:0 auto;padding:22px 18px 42px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}
-.logo{font-size:21px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--pink)}
-.pill{font-size:11px;color:#a65d78;background:#ffe5ee;border-radius:99px;padding:7px 11px;font-weight:700}
-.hero{text-align:center;margin-bottom:27px}.heart{width:62px;height:62px;border-radius:22px;background:white;box-shadow:0 8px 28px #e8b6c733;display:grid;place-items:center;margin:0 auto 18px;font-size:29px}
-h1{font-size:29px;line-height:1.42;margin:0 0 10px;letter-spacing:-1px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
-.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:22px 19px;box-shadow:0 12px 35px #9d6b7a0d}
-.panel h2{font-size:17px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 20px}
-label{display:block;font-size:12px;font-weight:700;margin:16px 0 8px}
-input,select{width:100%;height:47px;border:1px solid #eadfe5;border-radius:12px;padding:0 13px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}
-input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fce5ed}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid #eadfe5;border-radius:99px;padding:9px 13px;font-size:12px;background:white;color:#665d65;cursor:pointer}
-.chip.active{border-color:var(--pink);background:var(--pink2);color:#a64e70;font-weight:700}
-.primary{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#e985a7,#d96f98);color:white;font-size:15px;font-weight:800;margin-top:23px;cursor:pointer;box-shadow:0 8px 18px #e985a733}
-.note{text-align:center;color:#9b9299;font-size:10px;line-height:1.7;margin:13px 5px 0}
-.result{display:none;margin-top:18px}.result.show{display:block}
-.resultIntro{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 14px}
-.summaryGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 16px}
-.summaryCard{background:#fff8fa;border:1px solid var(--line);border-radius:13px;padding:12px}
-.summaryCard small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
-.summaryCard b{font-size:14px}
-.resultSectionTitle{font-size:14px;margin:18px 0 4px}
-.stop{align-items:flex-start}
-.stopIcon{width:34px;height:34px;border-radius:11px;background:var(--pink2);display:grid;place-items:center;flex:0 0 34px;font-size:16px}
-.stop .time{min-width:47px}
-.tipBox{background:#f7fbf8;border:1px solid #e3eee7;border-radius:14px;padding:13px;margin-top:15px}
-.tipBox b{font-size:12px;color:var(--green)}
-.tipBox p{font-size:12px;color:#63756b;line-height:1.7;margin:5px 0 0}
-.stopInfo{flex:1;min-width:0}
-.stopInfo small{display:block;color:#9b9299;font-size:10px;margin-top:6px}
-.budgetBreakdown{border:1px solid var(--line);border-radius:14px;padding:4px 13px}
-.budgetBreakdown>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
-.budgetBreakdown>div:last-child{border-bottom:0}
-.budgetBreakdown span{color:var(--muted)}
-.budgetBreakdown .budgetTotal{font-weight:800;font-size:13px}
-.budgetBreakdown .budgetTotal span{color:var(--ink)}
 
-.resultHead{background:linear-gradient(120deg,#fff0f5,#fff8fa);border-radius:16px;padding:16px;margin-bottom:13px}
-.resultHead small{color:#a65d78;font-weight:700}.resultHead strong{display:block;font-size:25px;margin-top:4px}
-.stop{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}.time{font-size:12px;font-weight:800;color:#c66f8e;min-width:48px;padding-top:2px}.stop b{font-size:13px}.stop p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.6}
-footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
-@media(min-width:600px){.wrap{padding-top:30px}.hero{margin-bottom:32px}}
+<style>
+:root {
+  --ink:#302b32;
+  --muted:#817983;
+  --pink:#e985a7;
+  --pink2:#fff0f5;
+  --line:#f0e6eb;
+  --bg:#fffafb;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:linear-gradient(180deg,#fff4f7 0,#fffafb 390px);
+  font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;
+  color:var(--ink);
+}
+
+.wrap {
+  max-width:540px;
+  margin:0 auto;
+  padding:22px 18px 42px;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:800;
+}
+
+.logo span { color:var(--pink); }
+
+.pill {
+  font-size:11px;
+  color:#a65d78;
+  background:#ffe5ee;
+  border-radius:99px;
+  padding:7px 11px;
+  font-weight:700;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:27px;
+}
+
+.heart {
+  width:62px;
+  height:62px;
+  border-radius:22px;
+  background:white;
+  display:grid;
+  place-items:center;
+  margin:0 auto 18px;
+  font-size:29px;
+  box-shadow:0 8px 28px #e8b6c733;
+}
+
+h1 {
+  font-size:27px;
+  line-height:1.4;
+  margin:0 0 10px;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:23px;
+  padding:21px 18px;
+  box-shadow:0 12px 35px #9d6b7a0d;
+}
+
+.panel h2 {
+  font-size:17px;
+  margin:0 0 5px;
+}
+
+.sub {
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 18px;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin:16px 0 8px;
+}
+
+input,select {
+  width:100%;
+  height:47px;
+  border:1px solid #eadfe5;
+  border-radius:12px;
+  padding:0 13px;
+  background:white;
+  color:var(--ink);
+  font:inherit;
+  font-size:14px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+
+.chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.chip {
+  border:1px solid #eadfe5;
+  border-radius:99px;
+  padding:9px 13px;
+  font-size:12px;
+  background:white;
+  color:#665d65;
+  cursor:pointer;
+}
+
+.chip.active {
+  border-color:var(--pink);
+  background:var(--pink2);
+  color:#a64e70;
+  font-weight:700;
+}
+
+.primary {
+  width:100%;
+  border:0;
+  border-radius:14px;
+  padding:16px;
+  background:linear-gradient(100deg,#e985a7,#d96f98);
+  color:white;
+  font-size:15px;
+  font-weight:800;
+  margin-top:22px;
+  cursor:pointer;
+}
+
+.note {
+  text-align:center;
+  color:#9b9299;
+  font-size:10px;
+  line-height:1.7;
+  margin:13px 5px 0;
+}
+
+.result {
+  display:none;
+  margin-top:18px;
+}
+
+.result.show { display:block; }
+
+.resultHead {
+  background:linear-gradient(120deg,#fff0f5,#fff8fa);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:13px;
+}
+
+.resultHead small {
+  color:#a65d78;
+  font-weight:700;
+}
+
+.resultHead strong {
+  display:block;
+  font-size:23px;
+  margin-top:4px;
+}
+
+.resultIntro {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.summaryGrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin:12px 0 16px;
+}
+
+.summaryCard {
+  background:#fff8fa;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px;
+  margin-bottom:10px;
+}
+
+.summaryCard small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.summaryCard b { font-size:14px; }
+
+.resultSectionTitle {
+  font-size:14px;
+  margin:20px 0 8px;
+}
+
+.stop {
+  display:flex;
+  gap:12px;
+  padding:14px 2px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+
+.time {
+  font-size:12px;
+  font-weight:800;
+  color:#c66f8e;
+  min-width:48px;
+}
+
+.stopIcon {
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:var(--pink2);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+
+.stopInfo { flex:1; }
+
+.stopInfo b { font-size:13px; }
+
+.stopInfo p {
+  font-size:12px;
+  color:var(--muted);
+  margin:4px 0;
+  line-height:1.6;
+}
+
+.stopInfo small {
+  color:#9b9299;
+  font-size:10px;
+}
+
+.budgetBreakdown {
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:4px 13px;
+}
+
+.budgetBreakdown div {
+  display:flex;
+  justify-content:space-between;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+.budgetBreakdown div:last-child { border-bottom:0; }
+
+.budgetBreakdown span { color:var(--muted); }
+
+.tipBox {
+  background:#f7fbf8;
+  border:1px solid #e3eee7;
+  border-radius:14px;
+  padding:13px;
+  margin-top:15px;
+}
+
+.tipBox p {
+  font-size:12px;
+  color:#63756b;
+  line-height:1.7;
+}
+
+#spotListScreen {
+  display:none;
+  margin-top:18px;
+}
+
+.placeLink {
+  display:inline-block;
+  margin-top:9px;
+  color:#bd6485;
+  font-size:12px;
+  font-weight:700;
+}
+
+footer {
+  text-align:center;
+  color:#aaa0a7;
+  font-size:10px;
+  margin-top:25px;
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-<header><div class="logo">Date<span>Mate</span> ♡</div><div class="pill">AI DATE PLANNER</div></header>
+
+<header>
+  <div class="logo">Date<span>Mate</span> ♡</div>
+  <div class="pill">AI DATE PLANNER</div>
+</header>
+
 <section class="hero">
   <div class="heart">💗</div>
   <h1>ふたりの理想のデート、<br>AIと一緒に。</h1>
   <p>予算や気分に合わせて、ぴったりの1日を提案します。</p>
 </section>
+
 <main class="panel">
   <h2>どんなデートにする？</h2>
   <p class="sub">まずは希望を教えてください。</p>
+
   <form id="dateForm">
+
     <label for="area">📍 出発エリア</label>
-    <input id="area" value="大阪" placeholder="例：大阪、梅田、難波" required>
+    <input id="area" value="大阪" placeholder="例：大阪、梅田、難波">
+
     <div class="grid">
-      <div><label for="budget">💰 2人の予算</label>
-        <select id="budget"><option value="5000">5,000円以内</option><option value="10000" selected>10,000円以内</option><option value="15000">15,000円以内</option><option value="20000">20,000円以内</option><option value="30000">30,000円以内</option></select>
+      <div>
+        <label for="budget">💰 2人の予算</label>
+        <select id="budget">
+          <option value="5000">5,000円以内</option>
+          <option value="10000" selected>10,000円以内</option>
+          <option value="15000">15,000円以内</option>
+          <option value="20000">20,000円以内</option>
+          <option value="30000">30,000円以内</option>
+        </select>
       </div>
-      <div><label for="transport">🚃 移動手段</label>
-        <select id="transport"><option>電車・徒歩</option><option>車</option><option>どちらでも</option></select>
+
+      <div>
+        <label for="transport">🚃 移動手段</label>
+        <select id="transport">
+          <option>電車・徒歩</option>
+          <option>車</option>
+          <option>どちらでも</option>
+        </select>
       </div>
     </div>
+
     <div class="grid">
-      <div><label for="start">🕛 開始時間</label><input id="start" type="time" value="12:00"></div>
-      <div><label for="end">🌙 終了時間</label><input id="end" type="time" value="20:00"></div>
+      <div>
+        <label for="start">🕛 開始時間</label>
+        <input id="start" type="time" value="12:00">
+      </div>
+      <div>
+        <label for="end">🌙 終了時間</label>
+        <input id="end" type="time" value="20:00">
+      </div>
     </div>
+
     <label>✨ デートの雰囲気</label>
     <div class="chips" id="vibes">
       <button type="button" class="chip active">ゆっくり・まったり</button>
@@ -87,6 +390,7 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
       <button type="button" class="chip">自然・散歩</button>
       <button type="button" class="chip">特別な日</button>
     </div>
+
     <label>♡ こだわり</label>
     <div class="chips" id="wishes">
       <button type="button" class="chip active">人混み少なめ</button>
@@ -95,56 +399,82 @@ footer{text-align:center;color:#aaa0a7;font-size:10px;margin-top:25px}
       <button type="button" class="chip">食べ歩きしたい</button>
       <button type="button" class="chip">お金をかけすぎない</button>
     </div>
-    <button class="primary" type="submit">ふたりのデートプランを作る ♡</button>
-    <p class="note">現在は画面デザイン確認用の試作品です。表示されるプランはサンプルで、実在施設の空き状況や料金を確認したものではありません。</p>
+
+    <button class="primary" type="submit">
+      ふたりのデートプランを作る ♡
+    </button>
+
+    <p class="note">
+      現在は試作品です。表示される予算やプランは目安です。
+    </p>
+
   </form>
 </main>
-<section class="panel result" id="result" aria-live="polite">
+
+<section class="panel result" id="result">
+
   <div class="resultHead">
     <small>YOUR DATE PLAN</small>
-    <strong id="resultTitle">大阪でのんびりデート</strong>
-    <div id="resultMeta" style="font-size:12px;color:#817983;line-height:1.8;margin-top:7px"></div>
+    <strong id="resultTitle"></strong>
+    <div id="resultMeta" style="font-size:12px;color:#817983;margin-top:7px"></div>
   </div>
-  <p class="resultIntro" id="resultIntro">ふたりの希望に合わせた、無理なく楽しめるデートプランです。</p>
+
+  <p class="resultIntro" id="resultIntro"></p>
+
   <div class="summaryGrid">
-    <div class="summaryCard"><small>予算の目安（2人）</small><b id="budgetSummary">10,000円以内</b></div>
-    <div class="summaryCard"><small>プランの雰囲気</small><b id="vibeSummary">のんびり</b></div>
+    <div class="summaryCard">
+      <small>予算の目安（2人）</small>
+      <b id="budgetSummary"></b>
+    </div>
+    <div class="summaryCard">
+      <small>プランの雰囲気</small>
+      <b id="vibeSummary"></b>
+    </div>
   </div>
+
   <h3 class="resultSectionTitle">当日のスケジュール</h3>
-  <div id="scheduleList">
-    <div class="stop"><div class="time">12:00</div><div class="stopIcon">🍴</div><div class="stopInfo"><b>ゆったりランチ</b><p>落ち着いて話せるお店で、まずはお昼ごはん。</p><small>滞在：約90分 · 移動：約15分</small></div></div>
-    <div class="stop"><div class="time">14:00</div><div class="stopIcon">🌿</div><div class="stopInfo"><b>公園や街を散策</b><p>景色を楽しみながら、ふたりのペースで散歩。</p><small>滞在：約90分 · 移動：約10分</small></div></div>
-    <div class="stop"><div class="time">16:00</div><div class="stopIcon">☕</div><div class="stopInfo"><b>カフェでひと休み</b><p>歩き疲れたらカフェでゆっくり休憩。</p><small>滞在：約60分 · 移動：約15分</small></div></div>
-    <div class="stop"><div class="time">18:00</div><div class="stopIcon">🌙</div><div class="stopInfo"><b>夜ごはん</b><p>予算に合わせて夕食。帰りやすい場所を選ぼう。</p><small>滞在：約90分</small></div></div>
-  </div>
-  <h3 class="resultSectionTitle">予算の内訳（2人分の目安）</h3>
-  <div class="budgetBreakdown" id="budgetBreakdown">
-    <div><span>ランチ</span><b>2,000円</b></div>
-    <div><span>カフェ</span><b>1,500円</b></div>
-    <div><span>夕食</span><b>4,500円</b></div>
-    <div><span>交通費・その他</span><b>2,000円</b></div>
-    <div class="budgetTotal"><span>合計目安</span><b id="budgetTotal">10,000円</b></div>
-  </div>
-  <div class="tipBox"><b>♡ DateMateからのひとこと</b><p id="dateTip">予定を詰め込みすぎず、ふたりのペースで楽しもう。</p></div>
-  <button class="primary" type="button" onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">条件を変更する ♡</button>
+  <div id="scheduleList"></div>
 
+  <button class="primary" id="findMorePlaces" type="button">
+    お店をもっと探す ♡
+  </button>
 
-</section>
-<section class="panel" id="spotListScreen" style="display:none; margin-top:18px;">
-  <button type="button" class="chip" id="backToPlan">← プランに戻る</button>
-
-  <h2 id="spotListTitle" style="margin-top:20px;">お店を探す ♡</h2>
-  <p class="sub" id="spotListDescription">
-    気になるお店を探してみよう。
+  <p class="note">
+    実在店舗の検索結果と予算帯別の参考候補を表示します。
+    価格・営業時間は各店舗で確認してください。
   </p>
 
+  <h3 class="resultSectionTitle">予算の内訳（2人分の目安）</h3>
+  <div class="budgetBreakdown" id="budgetBreakdown"></div>
+
+  <div class="tipBox">
+    <b>♡ DateMateからのひとこと</b>
+    <p id="dateTip"></p>
+  </div>
+
+  <button class="primary" type="button"
+    onclick="document.getElementById('dateForm').scrollIntoView({behavior:'smooth'})">
+    条件を変更する ♡
+  </button>
+
+</section>
+
+<section class="panel" id="spotListScreen">
+  <button type="button" class="chip" id="backToPlan">
+    ← プランに戻る
+  </button>
+
+  <h2 id="spotListTitle" style="margin-top:20px;">お店を探す ♡</h2>
+  <p class="sub" id="spotListDescription"></p>
   <div id="spotListResults"></div>
 </section>
-  <footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
+
+<footer>DateMate prototype · ふたりの時間を、もっと素敵に。</footer>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+
   // 雰囲気は1つだけ選択
   document.querySelectorAll('#vibes .chip').forEach(button => {
     button.addEventListener('click', () => {
@@ -162,1153 +492,461 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // サンプルプランを作成する関数
-  // 将来はこの部分をAIからのデータ取得に置き換える
-  function generatePlanData(input) {
-   const areaSpots = {
-  '大阪': {
-    'ゆっくり・まったり': {
-      lunch: ['中之島周辺のランチ', '北浜の落ち着いたレストラン'],
-      walk: ['中之島公園', '靱公園'],
-      cafe: ['北浜のおしゃれカフェ', '中之島のカフェ'],
-      dinner: ['梅田の落ち着いたレストラン', '北浜のレストラン']
-    },
-    'アクティブ': {
-      lunch: ['難波周辺のランチ', '梅田のランチ'],
-      walk: ['海遊館周辺', '天王寺周辺'],
-      cafe: ['梅田のカフェ', '難波のカフェ'],
-      dinner: ['難波のレストラン', '梅田のレストラン']
-    },
-    'おしゃれ': {
-      lunch: ['グランフロント大阪周辺のランチ', '中崎町のランチ'],
-      walk: ['中崎町の街並み', 'グランフロント大阪周辺'],
-      cafe: ['中崎町のおしゃれカフェ', '北浜のおしゃれカフェ'],
-      dinner: ['梅田の雰囲気のいいレストラン', '北浜のレストラン']
-    },
-    '自然・散歩': {
-      lunch: ['大阪城公園周辺のランチ', '中之島周辺のランチ'],
-      walk: ['大阪城公園', '靱公園'],
-      cafe: ['大阪城公園周辺のカフェ', '中之島のカフェ'],
-      dinner: ['天満橋周辺のレストラン', '梅田のレストラン']
-    },
-    '特別な日': {
-      lunch: ['梅田の少し贅沢なランチ', '難波のレストラン'],
-      walk: ['梅田スカイビル周辺', '中之島周辺'],
-      cafe: ['梅田のホテルラウンジ', '中之島のカフェ'],
-      dinner: ['梅田の記念日向けレストラン', '難波の記念日向けレストラン']
-    }
+  // 予算帯を判定
+  function getBudgetType(budget) {
+    if (budget <= 5000) return '節約';
+    if (budget <= 10000) return '標準';
+    if (budget <= 15000) return '充実';
+    return '贅沢';
   }
-,
-  '梅田': {
-    'ゆっくり・まったり': {
-      lunch: ['グランフロント大阪周辺のランチ', '茶屋町のランチ'],
-      walk: ['中之島公園', 'グランフロント大阪周辺'],
-      cafe: ['梅田の落ち着いたカフェ', '茶屋町のカフェ'],
-      dinner: ['梅田のレストラン', '茶屋町のレストラン']
+
+  // 予算帯別の参考候補
+  const spotOptions = {
+
+    '梅田': {
+      '節約': {
+        lunch: [
+          'はなだこ 新梅田食道街',
+          'お好み焼き きじ 梅田',
+          'ぶどう亭 大阪駅前第3ビル店',
+          '大阪トンテキ 大阪駅前第3ビル店'
+        ],
+        cafe: [
+          'ドトールコーヒー 梅田周辺',
+          'サンマルクカフェ 梅田周辺',
+          'タリーズコーヒー 梅田周辺'
+        ],
+        dinner: [
+          'はなだこ 新梅田食道街',
+          'お好み焼き きじ 梅田',
+          '大阪トンテキ 大阪駅前第3ビル店'
+        ],
+        walk: [
+          'うめきた公園',
+          '中之島公園',
+          '扇町公園'
+        ]
+      },
+
+      '標準': {
+        lunch: [
+          'ファクトリーカフェ 梅田',
+          '24/7 Cafe Apartment Umeda',
+          'グランフロント大阪のレストラン',
+          'ルクア大阪のレストラン'
+        ],
+        cafe: [
+          'WIRED CAFE 梅田',
+          'THE CITY BAKERY グランフロント大阪',
+          'カフェ＆ブックス ビブリオテーク 梅田',
+          'ブルーボトルコーヒー 梅田茶屋町カフェ'
+        ],
+        dinner: [
+          'ファクトリーカフェ 梅田',
+          '路地裏イタリアン ミモザ 梅田店',
+          '阪急三番街のレストラン',
+          'NU茶屋町のレストラン'
+        ],
+        walk: [
+          'グランフロント大阪周辺',
+          'うめきた公園',
+          '中崎町の街並み'
+        ]
+      },
+
+      '充実': {
+        lunch: [
+          'グランフロント大阪のレストラン',
+          'ハービスPLAZAのレストラン',
+          '阪急うめだ本店のレストラン',
+          'KITTE大阪のレストラン'
+        ],
+        cafe: [
+          'ホテルグランヴィア大阪のラウンジ',
+          'ヒルトン大阪のカフェ',
+          'ブルーボトルコーヒー 梅田茶屋町カフェ'
+        ],
+        dinner: [
+          '阪急32番街 空庭Dining',
+          'ハービスPLAZAのレストラン',
+          'KITTE大阪のレストラン'
+        ],
+        walk: [
+          '梅田スカイビル',
+          'HEP FIVE観覧車',
+          'うめきた公園'
+        ]
+      },
+
+      '贅沢': {
+        lunch: [
+          'ヒルトン大阪のレストラン',
+          'ウェスティンホテル大阪のレストラン',
+          'ホテルグランヴィア大阪のレストラン',
+          'ザ・リッツ・カールトン大阪のレストラン'
+        ],
+        cafe: [
+          'ザ・リッツ・カールトン大阪のラウンジ',
+          'ヒルトン大阪のラウンジ',
+          'ウェスティンホテル大阪のラウンジ'
+        ],
+        dinner: [
+          'ザ・リッツ・カールトン大阪のレストラン',
+          'ヒルトン大阪のレストラン',
+          'ウェスティンホテル大阪のレストラン'
+        ],
+        walk: [
+          '梅田スカイビル 空中庭園展望台',
+          'HEP FIVE観覧車',
+          'うめきた公園'
+        ]
+      }
     },
-    'アクティブ': {
-      lunch: ['梅田のランチ'],
-      walk: ['HEP FIVE周辺', 'グランフロント大阪周辺'],
-      cafe: ['梅田のカフェ'],
-      dinner: ['梅田のレストラン']
+
+    '難波': {
+      '節約': {
+        lunch: [
+          '自由軒 難波本店',
+          '千とせ 本店',
+          'たこ焼道楽わなか 千日前本店',
+          '金龍ラーメン 難波千日前店'
+        ],
+        cafe: [
+          'サンマルクカフェ なんば周辺',
+          '丸福珈琲店 千日前本店',
+          'ドトールコーヒー なんば周辺'
+        ],
+        dinner: [
+          '自由軒 難波本店',
+          '千とせ 本店',
+          'たこ焼道楽わなか 千日前本店'
+        ],
+        walk: [
+          '道頓堀川沿い',
+          '法善寺横丁',
+          'なんばパークス'
+        ]
+      },
+
+      '標準': {
+        lunch: [
+          '天ぷら大吉 なんばこめじるし店',
+          'クアアイナ なんばパークス店',
+          'なんばパークスのレストラン'
+        ],
+        cafe: [
+          '丸福珈琲店 千日前本店',
+          'なんばCITYのカフェ',
+          '高島屋大阪店のカフェ'
+        ],
+        dinner: [
+          '天ぷら大吉 なんばこめじるし店',
+          '大衆すき焼き 北斗 GEMSなんば店',
+          'KICHIRI 難波駅前'
+        ],
+        walk: [
+          'なんばパークス',
+          '法善寺横丁',
+          '湊町リバープレイス'
+        ]
+      },
+
+      '充実': {
+        lunch: [
+          'NAMBA DINING MAISON',
+          'なんばパークスのレストラン',
+          '高島屋大阪店のレストラン',
+          '鯛之鯛 難波店'
+        ],
+        cafe: [
+          'MAZE CAFE NAMBA',
+          '高島屋大阪店のカフェ',
+          'なんばスカイオのカフェ'
+        ],
+        dinner: [
+          '鯛之鯛 難波店',
+          'KICHIRI 難波駅前',
+          'NAMBA DINING MAISON'
+        ],
+        walk: [
+          'なんばパークス',
+          '湊町リバープレイス',
+          'なんば広場'
+        ]
+      },
+
+      '贅沢': {
+        lunch: [
+          'スイスホテル南海大阪のレストラン',
+          'センタラグランドホテル大阪のレストラン',
+          'ホテルロイヤルクラシック大阪のレストラン'
+        ],
+        cafe: [
+          'スイスホテル南海大阪のラウンジ',
+          'センタラグランドホテル大阪のラウンジ',
+          'ホテルロイヤルクラシック大阪のカフェ'
+        ],
+        dinner: [
+          'スイスホテル南海大阪のレストラン',
+          'センタラグランドホテル大阪のレストラン',
+          'ホテルロイヤルクラシック大阪のレストラン'
+        ],
+        walk: [
+          'なんばパークス',
+          '湊町リバープレイス',
+          '法善寺横丁'
+        ]
+      }
     },
-    'おしゃれ': {
-      lunch: ['茶屋町のおしゃれランチ', 'グランフロント大阪のランチ'],
-      walk: ['グランフロント大阪周辺', '中崎町の街並み'],
-      cafe: ['中崎町のおしゃれカフェ', '梅田の人気カフェ'],
-      dinner: ['梅田の雰囲気のいいレストラン']
-    },
-    '自然・散歩': {
-      lunch: ['中之島周辺のランチ'],
-      walk: ['中之島公園', '扇町公園'],
-      cafe: ['中之島のカフェ'],
-      dinner: ['梅田のレストラン']
-    },
-    '特別な日': {
-      lunch: ['梅田の特別なランチ'],
-      walk: ['梅田スカイビル周辺'],
-      cafe: ['梅田のホテルラウンジ'],
-      dinner: ['梅田の記念日向けレストラン']
+
+    '天王寺': {
+      '節約': {
+        lunch: [
+          'あべのたこやき やまちゃん 本店',
+          '明治屋 阿倍野店',
+          '天王寺ミオの飲食店',
+          'あべちかの飲食店'
+        ],
+        cafe: [
+          'ドトールコーヒー 天王寺周辺',
+          'サンマルクカフェ 天王寺周辺',
+          'スターバックス 天王寺周辺'
+        ],
+        dinner: [
+          'あべちかの飲食店',
+          '新宿ごちそうビルの飲食店',
+          'あべのルシアスの飲食店'
+        ],
+        walk: [
+          '天王寺公園',
+          'てんしば',
+          '慶沢園'
+        ]
+      },
+
+      '標準': {
+        lunch: [
+          'ブラッスリー モノクローム',
+          'あべのハルカスダイニング',
+          'あべのキューズモールのレストラン',
+          '天王寺ミオのレストラン'
+        ],
+        cafe: [
+          '青いナポリ イン・ザ・パーク',
+          'あべのハルカスのカフェ',
+          '天王寺ミオのカフェ',
+          'Hoopのカフェ'
+        ],
+        dinner: [
+          'ブラッスリー モノクローム',
+          'あべのハルカスダイニング',
+          'あべのキューズモールのレストラン'
+        ],
+        walk: [
+          'てんしば',
+          '天王寺公園',
+          '四天王寺'
+        ]
+      },
+
+      '充実': {
+        lunch: [
+          'あべのハルカスダイニング',
+          '青いナポリ イン・ザ・パーク',
+          'ブラッスリー モノクローム'
+        ],
+        cafe: [
+          '大阪マリオット都ホテルのラウンジ',
+          'あべのハルカスのカフェ',
+          '青いナポリ イン・ザ・パーク'
+        ],
+        dinner: [
+          '大阪マリオット都ホテルのレストラン',
+          'あべのハルカスダイニング',
+          'ブラッスリー モノクローム'
+        ],
+        walk: [
+          'あべのハルカス展望台',
+          'てんしば',
+          '慶沢園'
+        ]
+      },
+
+      '贅沢': {
+        lunch: [
+          '大阪マリオット都ホテルのレストラン',
+          '都シティ 大阪天王寺のレストラン',
+          'あべのハルカスダイニング'
+        ],
+        cafe: [
+          '大阪マリオット都ホテルのラウンジ',
+          '都シティ 大阪天王寺のラウンジ',
+          'あべのハルカスのカフェ'
+        ],
+        dinner: [
+          '大阪マリオット都ホテルのレストラン',
+          '都シティ 大阪天王寺のレストラン',
+          'あべのハルカスダイニング'
+        ],
+        walk: [
+          'あべのハルカス展望台',
+          '慶沢園',
+          '四天王寺'
+        ]
+      }
     }
-  },
-  '難波': {
-    'ゆっくり・まったり': {
-      lunch: ['なんばパークス周辺のランチ'],
-      walk: ['なんばパークス', '道頓堀川沿い'],
-      cafe: ['難波の落ち着いたカフェ'],
-      dinner: ['難波のレストラン']
-    },
-    'アクティブ': {
-      lunch: ['道頓堀周辺のランチ'],
-      walk: ['道頓堀', 'アメリカ村'],
-      cafe: ['心斎橋のカフェ'],
-      dinner: ['難波のレストラン']
-    },
-    'おしゃれ': {
-      lunch: ['堀江のおしゃれランチ'],
-      walk: ['南堀江の街並み', 'アメリカ村'],
-      cafe: ['堀江のおしゃれカフェ'],
-      dinner: ['心斎橋のレストラン']
-    },
-    '自然・散歩': {
-      lunch: ['なんばパークス周辺のランチ'],
-      walk: ['なんばパークス', '道頓堀川沿い'],
-      cafe: ['難波のカフェ'],
-      dinner: ['難波のレストラン']
-    },
-    '特別な日': {
-      lunch: ['難波の特別なランチ'],
-      walk: ['なんばパークス'],
-      cafe: ['心斎橋のホテルラウンジ'],
-      dinner: ['難波の記念日向けレストラン']
-    }
-  },
-  '天王寺': {
-    'ゆっくり・まったり': {
-      lunch: ['あべのハルカス周辺のランチ'],
-      walk: ['天王寺公園', 'てんしば'],
-      cafe: ['天王寺の落ち着いたカフェ'],
-      dinner: ['天王寺のレストラン']
-    },
-    'アクティブ': {
-      lunch: ['天王寺のランチ'],
-      walk: ['あべのキューズモール周辺', '天王寺動物園周辺'],
-      cafe: ['天王寺のカフェ'],
-      dinner: ['天王寺のレストラン']
-    },
-    'おしゃれ': {
-      lunch: ['あべのハルカス周辺のおしゃれランチ'],
-      walk: ['てんしば', 'あべのハルカス周辺'],
-      cafe: ['天王寺のおしゃれカフェ'],
-      dinner: ['天王寺の雰囲気のいいレストラン']
-    },
-    '自然・散歩': {
-      lunch: ['天王寺公園周辺のランチ'],
-      walk: ['天王寺公園', 'てんしば'],
-      cafe: ['てんしば周辺のカフェ'],
-      dinner: ['天王寺のレストラン']
-    },
-    '特別な日': {
-      lunch: ['あべのハルカスの特別なランチ'],
-      walk: ['あべのハルカス周辺'],
-      cafe: ['天王寺のホテルラウンジ'],
-      dinner: ['天王寺の記念日向けレストラン']
-    }
-  }
-};
-
-const budgetType =
-  input.budget <= 5000 ? '節約' :
-  input.budget <= 10000 ? '標準' :
-  input.budget <= 15000 ? '充実' : '贅沢';
-    const budgetSpots = {
-  '節約': {
-    lunch: ['リーズナブルなランチ', 'ワンコインランチ'],
-    walk: ['無料で楽しめる公園', '街中の散歩スポット'],
-    cafe: ['リーズナブルなカフェ', '気軽に入れるカフェ'],
-    dinner: ['コスパの良い夕食', 'リーズナブルなレストラン']
-  },
-  '標準': {
-    lunch: ['人気のランチ店', '雰囲気のいいランチ'],
-    walk: ['定番のお出かけスポット', '景色のいい散歩コース'],
-    cafe: ['人気のおしゃれカフェ', '落ち着いたカフェ'],
-    dinner: ['雰囲気のいいレストラン', '人気のディナー店']
-  },
-  '充実': {
-    lunch: ['少し贅沢なランチ', '評判のレストランランチ'],
-    walk: ['景色を楽しめるスポット', '特別感のあるお出かけ先'],
-    cafe: ['こだわりのカフェ', 'ホテルカフェ'],
-    dinner: ['少し贅沢なディナー', '雰囲気のいいレストラン']
-  },
-  '贅沢': {
-    lunch: ['高級レストランのランチ', 'ホテルレストラン'],
-    walk: ['特別感のある観光スポット', '景色のいい展望スポット'],
-    cafe: ['ホテルラウンジ', '高級感のあるカフェ'],
-    dinner: ['記念日向けレストラン', 'ホテルディナー']
-  }
-};
-const budgetSpotsByArea = {
-  '梅田': {
-    '節約': {
-      lunch: [
-        'はなだこ 新梅田食道街',
-        'お好み焼き きじ 梅田',
-        'ぶどう亭 大阪駅前第3ビル店',
-        '大阪トンテキ 大阪駅前第3ビル店',
-        '阪急三番街のランチ'
-      ],
-      walk: [
-        'うめきた公園',
-        'グランフロント大阪周辺',
-        '中之島公園',
-        '扇町公園',
-        '新梅田食道街周辺'
-      ],
-      cafe: [
-        'ドトールコーヒーショップ 梅田周辺',
-        'サンマルクカフェ 梅田周辺',
-        'タリーズコーヒー 梅田周辺',
-        'スターバックス 梅田周辺',
-        '阪急三番街のカフェ'
-      ],
-      dinner: [
-        'はなだこ 新梅田食道街',
-        'お好み焼き きじ 梅田',
-        'ぶどう亭 大阪駅前第3ビル店',
-        '大阪トンテキ 大阪駅前第3ビル店',
-        'ホワイティうめだの飲食店'
-      ]
-    },
-
-    '標準': {
-      lunch: [
-        'ファクトリーカフェ 梅田',
-        '24/7 Cafe Apartment Umeda',
-        'グランフロント大阪のレストラン',
-        'ルクア大阪のレストラン',
-        'NU茶屋町のレストラン'
-      ],
-      walk: [
-        'グランフロント大阪周辺',
-        'うめきた公園',
-        '中崎町の街並み',
-        '梅田スカイビル周辺',
-        '中之島公園'
-      ],
-      cafe: [
-        'WIRED CAFE 梅田',
-        'THE CITY BAKERY グランフロント大阪',
-        'カフェ＆ブックス ビブリオテーク 梅田',
-        'DEAN & DELUCA グランフロント大阪店',
-        'ブルーボトルコーヒー 梅田茶屋町カフェ'
-      ],
-      dinner: [
-        'ファクトリーカフェ 梅田',
-        '路地裏イタリアン ミモザ 梅田店',
-        '阪急三番街のレストラン',
-        'NU茶屋町のレストラン',
-        'ルクア大阪のレストラン'
-      ]
-    },
-
-    '充実': {
-      lunch: [
-        'グランフロント大阪のレストラン',
-        'ハービスPLAZAのレストラン',
-        '阪急うめだ本店のレストラン',
-        'KITTE大阪のレストラン',
-        '阪急32番街 空庭Dining'
-      ],
-      walk: [
-        '梅田スカイビル',
-        'HEP FIVE観覧車',
-        'グランフロント大阪周辺',
-        '中之島公園',
-        'うめきた公園'
-      ],
-      cafe: [
-        'ホテルグランヴィア大阪のラウンジ',
-        'ヒルトン大阪のカフェ',
-        'ブルーボトルコーヒー 梅田茶屋町カフェ',
-        'THE CITY BAKERY グランフロント大阪',
-        '阪急うめだ本店のカフェ'
-      ],
-      dinner: [
-        '阪急32番街 空庭Dining',
-        'ハービスPLAZAのレストラン',
-        'KITTE大阪のレストラン',
-        'グランフロント大阪のレストラン',
-        'ヒルトンプラザ大阪のレストラン'
-      ]
-    },
-
-    '贅沢': {
-      lunch: [
-        'ヒルトン大阪のレストラン',
-        'ウェスティンホテル大阪のレストラン',
-        'ホテルグランヴィア大阪のレストラン',
-        'インターコンチネンタルホテル大阪のレストラン',
-        'ザ・リッツ・カールトン大阪のレストラン'
-      ],
-      walk: [
-        '梅田スカイビル 空中庭園展望台',
-        'HEP FIVE観覧車',
-        'うめきた公園',
-        'グランフロント大阪周辺',
-        '中之島公園'
-      ],
-      cafe: [
-        'ザ・リッツ・カールトン大阪のラウンジ',
-        'ヒルトン大阪のラウンジ',
-        'ウェスティンホテル大阪のラウンジ',
-        'インターコンチネンタルホテル大阪のラウンジ',
-        'ホテルグランヴィア大阪のラウンジ'
-      ],
-      dinner: [
-        'ザ・リッツ・カールトン大阪のレストラン',
-        'ヒルトン大阪のレストラン',
-        'ウェスティンホテル大阪のレストラン',
-        'インターコンチネンタルホテル大阪のレストラン',
-        'ホテルグランヴィア大阪のレストラン'
-      ]
-    }
-  },
-  '難波': {
-    '節約': {
-      lunch: [
-        '自由軒 難波本店',
-        '千とせ 本店',
-        'たこ焼道楽わなか 千日前本店',
-        '金龍ラーメン 難波千日前店',
-        'なんばウォークの飲食店'
-      ],
-      walk: [
-        '道頓堀川沿い',
-        '法善寺横丁',
-        'なんばパークス周辺',
-        '日本橋でんでんタウン',
-        '裏なんば周辺'
-      ],
-      cafe: [
-        'サンマルクカフェ なんば周辺',
-        '丸福珈琲店 千日前本店',
-        'コメダ珈琲店 なんば周辺',
-        'ドトールコーヒーショップ なんば周辺',
-        'なんばウォークのカフェ'
-      ],
-      dinner: [
-        '自由軒 難波本店',
-        '千とせ 本店',
-        'たこ焼道楽わなか 千日前本店',
-        '金龍ラーメン 難波千日前店',
-        '裏なんばの飲食店'
-      ]
-    },
-
-    '標準': {
-      lunch: [
-        '天ぷら大吉 なんばこめじるし店',
-        'クアアイナ なんばパークス店',
-        'なんばパークスのレストラン',
-        'なんばCITYのレストラン',
-        '高島屋大阪店のレストラン'
-      ],
-      walk: [
-        'なんばパークス',
-        '法善寺横丁',
-        '道頓堀川沿い',
-        '湊町リバープレイス',
-        '日本橋でんでんタウン'
-      ],
-      cafe: [
-        '清遊庵 なんばパークス店',
-        '丸福珈琲店 千日前本店',
-        'なんばCITYのカフェ',
-        '高島屋大阪店のカフェ',
-        'なんばパークスのカフェ'
-      ],
-      dinner: [
-        '天ぷら大吉 なんばこめじるし店',
-        '大衆すき焼き 北斗 GEMSなんば店',
-        'なんばパークスのレストラン',
-        'なんばCITYのレストラン',
-        '裏なんばの飲食店'
-      ]
-    },
-
-    '充実': {
-      lunch: [
-        'NAMBA DINING MAISON',
-        'なんばパークスのレストラン',
-        '高島屋大阪店のレストラン',
-        'なんばスカイオのレストラン',
-        '鯛之鯛 難波店'
-      ],
-      walk: [
-        'なんばパークス',
-        '湊町リバープレイス',
-        '道頓堀川沿い',
-        '法善寺横丁',
-        'なんば広場'
-      ],
-      cafe: [
-        '清遊庵 なんばパークス店',
-        'MAZE CAFE NAMBA',
-        '高島屋大阪店のカフェ',
-        'なんばスカイオのカフェ',
-        'なんばパークスのカフェ'
-      ],
-      dinner: [
-        '鯛之鯛 難波店',
-        '大衆すき焼き 北斗 GEMSなんば店',
-        'KICHIRI 難波駅前',
-        'NAMBA DINING MAISON',
-        'なんばスカイオのレストラン'
-      ]
-    },
-
-    '贅沢': {
-      lunch: [
-        'スイスホテル南海大阪のレストラン',
-        'センタラグランドホテル大阪のレストラン',
-        '高島屋大阪店のレストラン',
-        'なんばスカイオのレストラン',
-        'ホテルロイヤルクラシック大阪のレストラン'
-      ],
-      walk: [
-        'なんばパークス',
-        '湊町リバープレイス',
-        '道頓堀川沿い',
-        '法善寺横丁',
-        'なんば広場'
-      ],
-      cafe: [
-        'スイスホテル南海大阪のラウンジ',
-        'センタラグランドホテル大阪のラウンジ',
-        'ホテルロイヤルクラシック大阪のカフェ',
-        '高島屋大阪店のカフェ',
-        'なんばスカイオのカフェ'
-      ],
-      dinner: [
-        'スイスホテル南海大阪のレストラン',
-        'センタラグランドホテル大阪のレストラン',
-        'ホテルロイヤルクラシック大阪のレストラン',
-        'なんばスカイオのレストラン',
-        '高島屋大阪店のレストラン'
-      ]
-    }
-  },
-'天王寺': {
-  '節約': {
-    lunch: [
-      'あべのたこやき やまちゃん 本店',
-      '明治屋 阿倍野店',
-      '天王寺ミオの飲食店',
-      'あべちかの飲食店',
-      '新宿ごちそうビルの飲食店'
-    ],
-    walk: [
-      '天王寺公園',
-      'てんしば',
-      '慶沢園',
-      'あべのハルカス周辺',
-      '四天王寺周辺'
-    ],
-    cafe: [
-      'ドトールコーヒー 天王寺周辺',
-      'サンマルクカフェ 天王寺周辺',
-      'スターバックス 天王寺周辺',
-      'あべちかのカフェ',
-      '天王寺ミオのカフェ'
-    ],
-    dinner: [
-      'あべちかの飲食店',
-      '新宿ごちそうビルの飲食店',
-      '天王寺ミオの飲食店',
-      'あべのルシアスの飲食店',
-      'あべのキューズモールの飲食店'
-    ]
-  },
-  '標準': {
-    lunch: [
-      'ブラッスリー モノクローム',
-      'あべのハルカスダイニング',
-      'あべのキューズモールのレストラン',
-      '天王寺ミオのレストラン',
-      'あべのルシアスのレストラン'
-    ],
-    walk: [
-      'てんしば',
-      '天王寺公園',
-      '慶沢園',
-      'あべのハルカス展望台周辺',
-      '四天王寺'
-    ],
-    cafe: [
-      '青いナポリ イン・ザ・パーク',
-      'あべのハルカスのカフェ',
-      '天王寺ミオのカフェ',
-      'あべのキューズモールのカフェ',
-      'Hoopのカフェ'
-    ],
-    dinner: [
-      'ブラッスリー モノクローム',
-      'あべのハルカスダイニング',
-      'あべのキューズモールのレストラン',
-      '天王寺ミオのレストラン',
-      'Hoopのレストラン'
-    ]
-  },
-  '充実': {
-    lunch: [
-      'あべのハルカスダイニング',
-      '青いナポリ イン・ザ・パーク',
-      'ブラッスリー モノクローム',
-      '天王寺ミオのレストラン',
-      'Hoopのレストラン'
-    ],
-    walk: [
-      'あべのハルカス展望台',
-      'てんしば',
-      '慶沢園',
-      '四天王寺',
-      '天王寺公園'
-    ],
-    cafe: [
-      '大阪マリオット都ホテルのラウンジ',
-      'あべのハルカスのカフェ',
-      '青いナポリ イン・ザ・パーク',
-      'Hoopのカフェ',
-      '天王寺ミオのカフェ'
-    ],
-    dinner: [
-      '大阪マリオット都ホテルのレストラン',
-      'あべのハルカスダイニング',
-      'ブラッスリー モノクローム',
-      '青いナポリ イン・ザ・パーク',
-      'Hoopのレストラン'
-    ]
-  },
-  '贅沢': {
-    lunch: [
-      '大阪マリオット都ホテルのレストラン',
-      '都シティ 大阪天王寺のレストラン',
-      'あべのハルカスダイニング',
-      '天王寺都ホテル周辺のレストラン',
-      'あべのハルカス近鉄本店のレストラン'
-    ],
-    walk: [
-      'あべのハルカス展望台',
-      '慶沢園',
-      '四天王寺',
-      'てんしば',
-      '天王寺公園'
-    ],
-    cafe: [
-      '大阪マリオット都ホテルのラウンジ',
-      '都シティ 大阪天王寺のラウンジ',
-      'あべのハルカスのカフェ',
-      'あべのハルカス近鉄本店のカフェ',
-      'Hoopのカフェ'
-    ],
-    dinner: [
-      '大阪マリオット都ホテルのレストラン',
-      '都シティ 大阪天王寺のレストラン',
-      'あべのハルカスダイニング',
-      'あべのハルカス近鉄本店のレストラン',
-      '天王寺都ホテル周辺のレストラン'
-    ]
-  }
-},
-};
-window.dateMateSpotOptions = budgetSpotsByArea;
-    
-const baseSpots =
-  areaSpots[input.area]?.[input.vibe] ||
-  areaSpots['大阪'][input.vibe] ||
-  areaSpots['大阪']['ゆっくり・まったり'];
-
-const budgetOptions = budgetSpots[budgetType];
-
-const areaBudgetOptions =
-  budgetSpotsByArea[input.area]?.[budgetType] ||
-  budgetSpots[budgetType];
-
-const spots = {
-  lunch: areaBudgetOptions.lunch,
-  walk: areaBudgetOptions.walk,
-  cafe: areaBudgetOptions.cafe,
-  dinner: areaBudgetOptions.dinner
-};
-
-const vibeSpotKeywords = {
-'ゆっくり・まったり': {
-  lunch: ['カフェ', 'レストラン', '洋食', 'イタリアン', '和食', 'ランチ'],
-  walk: ['公園', '庭園', '緑', '川', '散歩', '自然'],
-  cafe: ['カフェ', '喫茶', 'コーヒー', 'ラウンジ'],
-  dinner: ['レストラン', 'ダイニング', '和食', 'イタリアン', '洋食']
-},
-  'アクティブ': {
-    lunch: ['食べ歩き', 'フード', '飲食店'],
-    walk: ['展望台', '公園', '観光'],
-    cafe: ['カフェ'],
-    dinner: ['レストラン', '飲食店']
-  },
-  'おしゃれ': {
-    lunch: ['ブラッスリー', 'レストラン', 'ダイニング'],
-    walk: ['展望台', '公園', '庭園'],
-    cafe: ['カフェ', 'ラウンジ'],
-    dinner: ['レストラン', 'ダイニング', 'ホテル']
-  },
-  '自然・散歩': {
-    lunch: ['公園', 'テラス', 'レストラン'],
-    walk: ['公園', '庭園', '四天王寺'],
-    cafe: ['カフェ'],
-    dinner: ['レストラン', '飲食店']
-  },
-  '特別な日': {
-    lunch: ['ホテル', 'ダイニング', 'レストラン'],
-    walk: ['展望台', '庭園', '観光'],
-    cafe: ['ラウンジ', 'ホテル', 'カフェ'],
-    dinner: ['ホテル', 'ダイニング', 'レストラン']
-  }
-};
-
-const vibeSpots = {};
-
-Object.keys(spots).forEach(category => {
-  const keywords = vibeSpotKeywords[input.vibe]?.[category] || [];
-  const matched = spots[category].filter(spot =>
-    keywords.some(keyword => spot.includes(keyword))
-  );
-
-  vibeSpots[category] = matched.length > 0 ? matched : spots[category];
-});
-    const plans = {
-      'ゆっくり・まったり': [
-        ['🍴', '落ち着いたランチ', '静かなお店でゆっくり食事。'],
-        ['🌿', '公園でのんびり', '自然を感じながら散歩。'],
-        ['☕', 'カフェタイム', '落ち着いたカフェで休憩。'],
-        ['🌙', 'ゆったりディナー', '会話を楽しみながら夕食。']
-      ],
-      'アクティブ': [
-        ['🎨', '体験型スポット', '2人で楽しめる体験に挑戦。'],
-        ['🚶', '街歩き', '気になる場所を巡ろう。'],
-        ['🎯', 'アクティビティ', '一緒に体を動かして楽しもう。'],
-        ['🍽️', 'ディナー', '1日の締めくくりに夕食。']
-      ],
-      'おしゃれ': [
-        ['🍴', 'おしゃれランチ', '雰囲気のいいお店でランチ。'],
-        ['📷', 'フォトスポット', '素敵な景色で写真撮影。'],
-        ['☕', '人気カフェ', '内装も楽しめるカフェへ。'],
-        ['🌙', 'ディナー', '雰囲気のいいお店で夕食。']
-      ],
-      '自然・散歩': [
-        ['🍴', '自然の中でランチ', '景色を楽しみながら食事。'],
-        ['🌳', '公園散策', '緑の多い場所を歩こう。'],
-        ['🌼', '景色を楽しむ休憩', 'ゆっくり景色を眺めよう。'],
-        ['🍽️', '夜ごはん', '帰りやすい場所で夕食。']
-      ],
-      '特別な日': [
-        ['🥂', '少し贅沢なランチ', 'いつもより特別なお店へ。'],
-        ['🎁', '観光・体験', '思い出に残る時間を過ごそう。'],
-        ['☕', 'カフェで休憩', '2人でゆっくり過ごす時間。'],
-        ['💐', '記念日ディナー', '特別な雰囲気で夕食。']
-      ]
-    };
-const usedSpots = [];
-
-const plan = (plans[input.vibe] || plans['ゆっくり・まったり']).map((item, index) => {
-  const category = ['lunch', 'walk', 'cafe', 'dinner'][index];
-
-  const vibeKeywords = {
-    'ゆっくり・まったり': ['カフェ', '公園', '庭園', '落ち着', 'ラウンジ'],
-    'アクティブ': ['体験', '遊', 'スポーツ', '展望台', '食べ歩き'],
-    'おしゃれ': ['カフェ', 'おしゃれ', 'レストラン', '写真', 'テラス'],
-    '自然・散歩': ['公園', '庭園', '自然', '川', '散歩'],
-    '特別な日': ['ホテル', '高級', 'ダイニング', '展望台', 'ラウンジ']
   };
 
-  const keywords = vibeKeywords[input.vibe] || [];
-  const spotList = vibeSpots[category] || spots[category] || [];
+  // エリアを整理
+  function normalizeArea(value) {
+    if (value.includes('梅田')) return '梅田';
+    if (value.includes('難波') || value.includes('なんば')) return '難波';
+    if (value.includes('天王寺')) return '天王寺';
+    return '大阪';
+  }
 
-  const matchedSpots = spotList.filter(spot =>
-    keywords.some(keyword => spot.includes(keyword))
-  );
+  // サンプル候補を取得
+  function getSamplePlaces(area, budgetType, category) {
+    return spotOptions[area]?.[budgetType]?.[category] || [];
+  }
 
-  const availableSpots = (matchedSpots.length > 0 ? matchedSpots : spotList)
-    .filter(spot => !usedSpots.includes(spot));
+  // デートプランを作成
+  function generatePlan(input) {
+    const startParts = input.start.split(':').map(Number);
+    const endParts = input.end.split(':').map(Number);
 
-  const choices = availableSpots.length > 0
-    ? availableSpots
-    : (matchedSpots.length > 0 ? matchedSpots : spotList);
+    const startMinutes = startParts[0] * 60 + startParts[1];
+    let endMinutes = endParts[0] * 60 + endParts[1];
 
-  const selectedSpot = choices[Math.floor(Math.random() * choices.length)];
+    if (endMinutes <= startMinutes) {
+      endMinutes += 24 * 60;
+    }
 
-  usedSpots.push(selectedSpot);
+    const plans = [
+      {
+        category:'lunch',
+        icon:'🍴',
+        title:'ランチ',
+        description:'ふたりでゆっくりお昼ごはん。'
+      },
+      {
+        category:'walk',
+        icon:'🌿',
+        title:'お出かけ・散歩',
+        description:'景色や街並みを楽しもう。'
+      },
+      {
+        category:'cafe',
+        icon:'☕',
+        title:'カフェ',
+        description:'カフェでひと休み。'
+      },
+      {
+        category:'dinner',
+        icon:'🌙',
+        title:'ディナー',
+        description:'1日の締めくくりに夕食。'
+      }
+    ];
 
-  return [item[0], selectedSpot, item[2]];
-});
+    const offsets = [0,0.28,0.58,0.82];
 
-
-    const toMinutes = value => {
-      const [h, m] = value.split(':').map(Number);
-      return h * 60 + m;
-    };
-
-    const start = toMinutes(input.start);
-    const end = toMinutes(input.end);
-    const offsets = [0, 0.25, 0.55, 0.8];
-
-    const schedule = plan.map((item, index) => {
-      const minute = Math.round(
-        (start + (end - start) * offsets[index]) / 5
+    const schedule = plans.map((item,index) => {
+      const minutes = Math.round(
+        (startMinutes + (endMinutes - startMinutes) * offsets[index]) / 5
       ) * 5;
 
-      const time =
-        String(Math.floor(minute / 60) % 24).padStart(2, '0') +
-        ':' +
-        String(minute % 60).padStart(2, '0');
+      const time = String(Math.floor(minutes / 60) % 24).padStart(2,'0')
+        + ':' + String(minutes % 60).padStart(2,'0');
 
       return {
-        time: time,
-        icon: item[0],
-        place: item[1],
-        activity: item[2],
-        stay: ['約90分', '約90分', '約60分', '約90分'][index],
-        travel: ['移動約15分', '移動約10分', '移動約15分', ''][index]
+        ...item,
+        time
       };
     });
 
-let lunchRate;
-let cafeRate;
-let dinnerRate;
+    const budget = input.budget;
+    const lunch = Math.round(budget * 0.25 / 100) * 100;
+    const cafe = Math.round(budget * 0.15 / 100) * 100;
+    const dinner = Math.round(budget * 0.40 / 100) * 100;
+    const transport = budget - lunch - cafe - dinner;
 
-if (input.budget <= 5000) {
-  lunchRate = 0.25;
-  cafeRate = 0.10;
-  dinnerRate = 0.35;
-} else if (input.budget <= 10000) {
-  lunchRate = 0.25;
-  cafeRate = 0.15;
-  dinnerRate = 0.40;
-} else if (input.budget <= 15000) {
-  lunchRate = 0.25;
-  cafeRate = 0.15;
-  dinnerRate = 0.45;
-} else {
-  lunchRate = 0.25;
-  cafeRate = 0.15;
-  dinnerRate = 0.50;
-}
-
-const lunch = Math.round(input.budget * lunchRate / 100) * 100;
-const cafe = Math.round(input.budget * cafeRate / 100) * 100;
-const dinner = Math.round(input.budget * dinnerRate / 100) * 100;
-const transport = input.budget - lunch - cafe - dinner;
     return {
-      title: input.area + 'で' + input.vibe + 'デート',
-      summary: input.area + 'を出発地点にしたデートプランです。',
-      schedule: schedule,
-      budget: {
-        lunch: lunch,
-        cafe: cafe,
-        dinner: dinner,
-        transport: transport,
-        total: input.budget
+      title:input.area + 'で' + input.vibe + 'デート',
+      summary:input.area + 'を出発地点にしたデートプランです。',
+      schedule,
+      budget:{
+        lunch,
+        cafe,
+        dinner,
+        transport,
+        total:budget
       },
-      advice: input.wishes
+      advice:input.wishes
     };
   }
 
-  // データを画面に表示する関数
-  // お店一覧画面を表示する
-
-function openSpotList(category, input) {
-  const area = input.area;
-  const budget = input.budget;
-
-  const budgetType =
-    budget <= 5000 ? '節約' :
-    budget <= 10000 ? '標準' :
-    budget <= 15000 ? '充実' : '贅沢';
-
-  const titles = {
-    lunch: '🍴 ランチのお店',
-    walk: '🌿 お出かけスポット',
-    cafe: '☕ カフェ',
-    dinner: '🌙 ディナーのお店'
-  };
-
-  const results = document.getElementById('spotListResults');
-  results.replaceChildren();
-
-  document.getElementById('spotListTitle').textContent =
-    titles[category] || 'おすすめスポット';
-
-  document.getElementById('spotListDescription').textContent =
-    area + '・予算' + budget.toLocaleString('ja-JP') + '円以内の候補';
-
-  // お店の一覧を表示する関数
-  function showPlaces(selectedArea) {
-
-
-  // お店の一覧を表示する関数
-  async function showPlaces(selectedArea) {
-    const listId = 'placeResults';
-    let list = results.querySelector('#' + listId);
-
-    if (!list) {
-      list = document.createElement('div');
-      list.id = listId;
-      results.appendChild(list);
-    }
-
-    list.replaceChildren();
-
-    const loading = document.createElement('p');
-    loading.textContent = 'お店を検索しています…';
-    list.appendChild(loading);
-
-    const categoryKeywords = {
-      lunch: 'レストラン ランチ',
-      walk: '観光スポット 公園',
-      cafe: 'カフェ',
-      dinner: 'レストラン'
-    };
-
-    let realPlaces = [];
-
-    try {
-      realPlaces = await window.dateMateApi.searchPlaces(
-        categoryKeywords[category] || 'お店',
-        selectedArea + ' 大阪'
-      );
-    } catch (error) {
-      console.error('店舗検索エラー:', error);
-    }
-
-    list.replaceChildren();
-
-    const heading = document.createElement('p');
-    heading.textContent = '📍 検索で見つかった候補';
-    heading.style.fontWeight = 'bold';
-    list.appendChild(heading);
-
-    if (realPlaces.length === 0) {
-      const message = document.createElement('p');
-      message.textContent =
-        '検索結果がありませんでした。下のサンプル候補も確認してね。';
-      list.appendChild(message);
-    }
-
-    realPlaces.forEach(place => {
-      const card = document.createElement('div');
-      card.className = 'summaryCard';
-      card.style.padding = '16px';
-      card.style.marginBottom = '12px';
-
-      const name = document.createElement('b');
-      name.textContent = place.name;
-      name.style.display = 'block';
-
-      const address = document.createElement('small');
-      address.textContent = place.address;
-      address.style.display = 'block';
-      address.style.marginTop = '8px';
-
-      const link = document.createElement('a');
-      link.href = place.mapUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Googleマップで見る →';
-      link.style.display = 'inline-block';
-      link.style.marginTop = '10px';
-
-      card.append(name, address, link);
-      list.appendChild(card);
-    });
-
-    // 既存のサンプル候補も表示
-    const allOptions =
-      window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
-
-    const allPlaces = allOptions?.[category] || [];
-
-    const sampleHeading = document.createElement('p');
-    sampleHeading.textContent = '参考用のサンプル候補';
-    sampleHeading.style.fontWeight = 'bold';
-    sampleHeading.style.marginTop = '20px';
-    list.appendChild(sampleHeading);
-
-
-  // お店の一覧を表示する関数
-  async function showPlaces(selectedArea) {
-    const list = document.createElement('div');
-    list.id = 'placeResults';
-
-    results.querySelector('#placeResults')?.remove();
-    results.appendChild(list);
-
-    const loading = document.createElement('p');
-    loading.textContent = 'お店を検索しています…';
-    list.appendChild(loading);
-
-    const categoryKeywords = {
-      lunch: 'レストラン ランチ',
-      walk: '観光スポット 公園',
-      cafe: 'カフェ',
-      dinner: 'レストラン'
-    };
-
-    let realPlaces = [];
-
-    try {
-      if (window.dateMateApi?.searchPlaces) {
-        realPlaces = await window.dateMateApi.searchPlaces(
-          categoryKeywords[category] || 'お店',
-          selectedArea + ' 大阪'
-        );
-      }
-    } catch (error) {
-      console.error('店舗検索エラー:', error);
-    }
-
-    list.replaceChildren();
-
-    const heading = document.createElement('p');
-    heading.textContent = '📍 検索で見つかった候補';
-    heading.style.fontWeight = 'bold';
-    list.appendChild(heading);
-
-    if (realPlaces.length === 0) {
-      const message = document.createElement('p');
-      message.textContent = '検索結果がありませんでした。サンプル候補を確認してね。';
-      list.appendChild(message);
-    }
-
-    realPlaces.forEach(place => {
-      const card = document.createElement('div');
-      card.className = 'summaryCard';
-
-      const name = document.createElement('b');
-      name.textContent = place.name;
-
-      const address = document.createElement('small');
-      address.textContent = place.address;
-
-      const link = document.createElement('a');
-      link.href = place.mapUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Googleマップで見る →';
-
-      card.append(name, address, link);
-      list.appendChild(card);
-    });
-
-    const allOptions =
-      window.dateMateSpotOptions?.[selectedArea]?.[budgetType];
-
-    const allPlaces = allOptions?.[category] || [];
-
-    const sampleHeading = document.createElement('p');
-    sampleHeading.textContent = '参考用のサンプル候補';
-    sampleHeading.style.fontWeight = 'bold';
-    sampleHeading.style.marginTop = '20px';
-    list.appendChild(sampleHeading);
-
-    allPlaces.forEach(place => {
-      const card = document.createElement('div');
-      card.className = 'summaryCard';
-
-      const name = document.createElement('b');
-      name.textContent = place;
-
-      const link = document.createElement('a');
-      link.href =
-        'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent(place + ' ' + selectedArea + ' 大阪');
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Googleマップで探す →';
-
-      card.append(name, link);
-      list.appendChild(card);
-    });
-  }
-
-  // 大阪を選んだ場合はエリア選択を表示
-  if (area === '大阪') {
-    const areaTitle = document.createElement('p');
-    areaTitle.textContent = '📍 どのエリアで探す？';
-    areaTitle.style.fontWeight = 'bold';
-    areaTitle.style.margin = '16px 0 10px';
-
-    results.appendChild(areaTitle);
-
-    const areaButtons = document.createElement('div');
-    areaButtons.style.display = 'flex';
-    areaButtons.style.flexWrap = 'wrap';
-    areaButtons.style.gap = '8px';
-
-    ['梅田', '難波', '天王寺'].forEach(selectedArea => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = selectedArea;
-      button.className = 'chip';
-
-      button.addEventListener('click', () => {
-        showPlaces(selectedArea);
-
-        areaButtons.querySelectorAll('button').forEach(btn => {
-          btn.classList.toggle(
-            'active',
-            btn.textContent === selectedArea
-          );
-        });
-      });
-
-      areaButtons.appendChild(button);
-    });
-
-    results.appendChild(areaButtons);
-  } else {
-    showPlaces(area);
-  }
-
-  document.getElementById('result').style.display = 'none';
-  document.getElementById('spotListScreen').style.display = 'block';
-  document.getElementById('spotListScreen').scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-}
-
-
-// プラン画面に戻る
-document.getElementById('backToPlan').addEventListener('click', () => {
-  document.getElementById('spotListScreen').style.display = 'none';
-  document.getElementById('result').style.display = 'block';
-  document.getElementById('result').scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-});
-  function renderPlan(data, input) {const requiredIds = [
-  'resultTitle',
-  'resultIntro',
-  'resultMeta',
-  'budgetSummary',
-  'vibeSummary',
-  'scheduleList',
-  'budgetBreakdown',
-  'budgetTotal',
-  'dateTip',
-  'result'
-];
-
-const missingIds = requiredIds.filter(
-  id => !document.getElementById(id)
-);
-
+  // プランを画面に表示
+  function renderPlan(data,input) {
     document.getElementById('resultTitle').textContent = data.title;
     document.getElementById('resultIntro').textContent = data.summary;
 
     document.getElementById('resultMeta').textContent =
       '📍 ' + input.area + '発 ／ ' + input.transport +
-      ' ／ ' + input.start + '〜' + input.end +
-      ' ／ こだわり：' + (input.wishes.join('・') || '特になし');
+      ' ／ ' + input.start + '〜' + input.end;
 
     document.getElementById('budgetSummary').textContent =
       input.budget.toLocaleString('ja-JP') + '円以内';
 
     document.getElementById('vibeSummary').textContent = input.vibe;
 
-    // スケジュール表示
-const scheduleList = document.getElementById('scheduleList');
-scheduleList.replaceChildren();
+    const scheduleList = document.getElementById('scheduleList');
+    scheduleList.replaceChildren();
 
-data.schedule.forEach((stop, index) => {
-  const category = ['lunch', 'walk', 'cafe', 'dinner'][index];
+    data.schedule.forEach(stop => {
+      const item = document.createElement('div');
+      item.className = 'stop';
 
-  const item = document.createElement('div');
-  item.className = 'stop';
-  item.style.cursor = 'pointer';
+      const time = document.createElement('div');
+      time.className = 'time';
+      time.textContent = stop.time;
 
-  const time = document.createElement('div');
-  time.className = 'time';
-  time.textContent = stop.time;
+      const icon = document.createElement('div');
+      icon.className = 'stopIcon';
+      icon.textContent = stop.icon;
 
-  const icon = document.createElement('div');
-  icon.className = 'stopIcon';
-  icon.textContent = stop.icon;
+      const info = document.createElement('div');
+      info.className = 'stopInfo';
 
-  const info = document.createElement('div');
-  info.className = 'stopInfo';
+      const name = document.createElement('b');
+      name.textContent = stop.title;
 
-  const name = document.createElement('b');
-  name.textContent = stop.place;
+      const description = document.createElement('p');
+      description.textContent = stop.description;
 
-  const description = document.createElement('p');
-  description.textContent = stop.activity;
+      const detail = document.createElement('small');
+      detail.textContent = 'タップして候補を探す';
 
-  const detail = document.createElement('small');
-  detail.textContent =
-    '滞在：' + stop.stay +
-    (stop.travel ? ' · ' + stop.travel : '') +
-    '　｜　タップしてお店を探す';
+      info.append(name,description,detail);
+      item.append(time,icon,info);
 
-  info.append(name, description, detail);
-  item.append(time, icon, info);
+      item.addEventListener('click',() => {
+        openSpotList(stop.category,input);
+      });
 
-  item.addEventListener('click', () => {
-    openSpotList(category, input);
-  });
+      scheduleList.appendChild(item);
+    });
 
-  scheduleList.appendChild(item);
-});
-// もっとお店を探すボタン
-document.getElementById('moreStoresSection')?.remove();
-
-const moreStoresSection = document.createElement('div');
-moreStoresSection.id = 'moreStoresSection';
-moreStoresSection.style.marginTop = '22px';
-
-const moreStoresTitle = document.createElement('h3');
-moreStoresTitle.className = 'resultSectionTitle';
-moreStoresTitle.textContent = 'もっとお店を探す ♡';
-
-const moreStoresDescription = document.createElement('p');
-moreStoresDescription.className = 'sub';
-moreStoresDescription.textContent =
-  '気になるジャンルを選んで、候補を見てみよう。';
-
-const categoryButtons = document.createElement('div');
-categoryButtons.style.display = 'flex';
-categoryButtons.style.flexWrap = 'wrap';
-categoryButtons.style.gap = '8px';
-
-const categories = [
-  ['🍴 ランチ', 'lunch'],
-  ['🌿 お出かけ', 'walk'],
-  ['☕ カフェ', 'cafe'],
-  ['🌙 ディナー', 'dinner']
-];
-
-categories.forEach(([label, category]) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'chip';
-  button.textContent = label;
-
-  button.addEventListener('click', () => {
-    openSpotList(category, input);
-  });
-
-  categoryButtons.appendChild(button);
-});
-
-moreStoresSection.append(
-  moreStoresTitle,
-  moreStoresDescription,
-  categoryButtons
-);
-
-scheduleList.insertAdjacentElement('afterend', moreStoresSection);
-    // 予算表示
-    const budget = data.budget;
     const breakdown = document.getElementById('budgetBreakdown');
-    const values = [
-      ['ランチ', budget.lunch],
-      ['カフェ', budget.cafe],
-      ['夕食', budget.dinner],
-      ['交通費・その他', budget.transport]
-    ];
-
     breakdown.replaceChildren();
 
-    values.forEach(([label, amount]) => {
+    [
+      ['ランチ',data.budget.lunch],
+      ['カフェ',data.budget.cafe],
+      ['夕食',data.budget.dinner],
+      ['交通費・その他',data.budget.transport],
+      ['合計目安',data.budget.total]
+    ].forEach(([label,amount]) => {
       const row = document.createElement('div');
       const name = document.createElement('span');
       const price = document.createElement('b');
@@ -1316,91 +954,278 @@ scheduleList.insertAdjacentElement('afterend', moreStoresSection);
       name.textContent = label;
       price.textContent = amount.toLocaleString('ja-JP') + '円';
 
-      row.append(name, price);
+      row.append(name,price);
       breakdown.appendChild(row);
     });
 
-   const totalRow = document.createElement('div');
-   totalRow.className = 'budgetTotal';
-
-  const totalName = document.createElement('span');
-  totalName.textContent = '合計目安';
-
-  const totalPrice = document.createElement('b');
-  totalPrice.id = 'budgetTotal';
-  totalPrice.textContent = budget.total.toLocaleString('ja-JP') + '円';
-
-totalRow.append(totalName, totalPrice);
-breakdown.appendChild(totalRow);
-
     document.getElementById('dateTip').textContent =
-      data.advice.join(' ') ||
+      data.advice.join('・') ||
       '予定を詰め込みすぎず、ふたりのペースで楽しもう。';
 
     document.getElementById('result').classList.add('show');
     document.getElementById('result').scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
+      behavior:'smooth',
+      block:'start'
     });
+
+    document.getElementById('findMorePlaces').onclick = () => {
+      openSpotList('lunch',input);
+    };
   }
 
+  // お店一覧を表示
+  function openSpotList(category,input) {
+    const area = normalizeArea(input.area);
+    const budgetType = getBudgetType(input.budget);
+
+    const titles = {
+      lunch:'🍴 ランチのお店',
+      walk:'🌿 お出かけスポット',
+      cafe:'☕ カフェ',
+      dinner:'🌙 ディナーのお店'
+    };
+
+    const keywords = {
+      lunch:'レストラン ランチ',
+      walk:'公園 観光スポット',
+      cafe:'カフェ',
+      dinner:'レストラン ディナー'
+    };
+
+    const screen = document.getElementById('spotListScreen');
+    const results = document.getElementById('spotListResults');
+
+    results.replaceChildren();
+
+    document.getElementById('spotListTitle').textContent =
+      titles[category];
+
+    document.getElementById('spotListDescription').textContent =
+      area + '・予算帯：' + budgetType +
+      '（2人で' + input.budget.toLocaleString('ja-JP') + '円以内）';
+
+    // カテゴリー切り替え
+    const categoryBar = document.createElement('div');
+    categoryBar.className = 'chips';
+
+    const categoryNames = {
+      lunch:'ランチ',
+      walk:'お出かけ',
+      cafe:'カフェ',
+      dinner:'ディナー'
+    };
+
+    Object.entries(categoryNames).forEach(([key,label]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chip' + (key === category ? ' active' : '');
+      button.textContent = label;
+
+      button.addEventListener('click',() => {
+        openSpotList(key,input);
+      });
+
+      categoryBar.appendChild(button);
+    });
+
+    results.appendChild(categoryBar);
+
+    // 検索対象エリアの選択
+    const areaBar = document.createElement('div');
+    areaBar.className = 'chips';
+    areaBar.style.margin = '12px 0';
+
+    const areas = area === '大阪'
+      ? ['梅田','難波','天王寺']
+      : ['梅田','難波','天王寺'];
+
+    areas.forEach(selectedArea => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chip' + (selectedArea === area ? ' active' : '');
+      button.textContent = selectedArea;
+
+      button.addEventListener('click',() => {
+        const newInput = {...input,area:selectedArea};
+        openSpotList(category,newInput);
+      });
+
+      areaBar.appendChild(button);
+    });
+
+    results.appendChild(areaBar);
+
+    // 実在店舗の検索結果を表示する場所
+    const realHeading = document.createElement('h3');
+    realHeading.className = 'resultSectionTitle';
+    realHeading.textContent = '📍 実在店舗の検索結果（価格未確認）';
+    results.appendChild(realHeading);
+
+    const realList = document.createElement('div');
+    results.appendChild(realList);
+
+    const loading = document.createElement('p');
+    loading.textContent = 'お店を検索しています…';
+    realList.appendChild(loading);
+
+    // 予算帯別の参考候補
+    const sampleHeading = document.createElement('h3');
+    sampleHeading.className = 'resultSectionTitle';
+    sampleHeading.textContent = '💰 予算帯別の参考候補';
+    results.appendChild(sampleHeading);
+
+    const samples = getSamplePlaces(area,budgetType,category);
+
+    if (samples.length === 0) {
+      const empty = document.createElement('p');
+      empty.textContent = 'この条件の参考候補はまだありません。';
+      results.appendChild(empty);
+    }
+
+    samples.forEach(place => {
+      const card = document.createElement('div');
+      card.className = 'summaryCard';
+
+      const name = document.createElement('b');
+      name.textContent = place;
+
+      const note = document.createElement('small');
+      note.textContent = '価格・営業状況は未確認です。';
+
+      const link = document.createElement('a');
+      link.className = 'placeLink';
+      link.href =
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(place + ' ' + area + ' 大阪');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Googleマップで探す →';
+
+      card.append(name,note,link);
+      results.appendChild(card);
+    });
+
+    // 実在店舗検索
+    async function searchRealPlaces() {
+      try {
+        if (!window.dateMateApi?.searchPlaces) {
+          throw new Error('店舗検索機能が読み込まれていません');
+        }
+
+        const places = await window.dateMateApi.searchPlaces(
+          keywords[category],
+          area + ' 大阪'
+        );
+
+        realList.replaceChildren();
+
+        if (!places || places.length === 0) {
+          const message = document.createElement('p');
+          message.textContent = '検索結果がありませんでした。';
+          realList.appendChild(message);
+          return;
+        }
+
+        places.forEach(place => {
+          const card = document.createElement('div');
+          card.className = 'summaryCard';
+
+          const name = document.createElement('b');
+          name.textContent = place.name;
+
+          const address = document.createElement('small');
+          address.textContent = place.address;
+
+          const priceNote = document.createElement('small');
+          priceNote.textContent = '価格帯：未確認';
+
+          const link = document.createElement('a');
+          link.className = 'placeLink';
+          link.href = place.mapUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Googleマップで見る →';
+
+          card.append(name,address,priceNote,link);
+          realList.appendChild(card);
+        });
+
+      } catch(error) {
+        console.error(error);
+        realList.replaceChildren();
+
+        const message = document.createElement('p');
+        message.textContent =
+          '実在店舗を検索できませんでした。参考候補から探してください。';
+        realList.appendChild(message);
+      }
+    }
+
+    screen.style.display = 'block';
+    document.getElementById('result').style.display = 'none';
+
+    screen.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+
+    searchRealPlaces();
+  }
+
+  // プランに戻る
+  document.getElementById('backToPlan').addEventListener('click',() => {
+    document.getElementById('spotListScreen').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+
+    document.getElementById('result').scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  });
+
   // フォーム送信
-  document.getElementById('dateForm').addEventListener('submit', event => {
+  document.getElementById('dateForm').addEventListener('submit',event => {
     event.preventDefault();
 
     const input = {
-      area: (() => {
-  const value = document.getElementById('area').value.trim();
-  if (value.includes('梅田')) return '梅田';
-  if (value.includes('難波') || value.includes('なんば')) return '難波';
-  if (value.includes('天王寺')) return '天王寺';
-  return '大阪';
-})(),
-      budget: Number(document.getElementById('budget').value),
-      transport: document.getElementById('transport').value,
-      start: document.getElementById('start').value,
-      end: document.getElementById('end').value,
-      vibe: document.querySelector('#vibes .chip.active')?.textContent.trim()
+      area:document.getElementById('area').value.trim(),
+      budget:Number(document.getElementById('budget').value),
+      transport:document.getElementById('transport').value,
+      start:document.getElementById('start').value,
+      end:document.getElementById('end').value,
+      vibe:document.querySelector('#vibes .chip.active')?.textContent.trim()
         || 'ゆっくり・まったり',
-      wishes: [...document.querySelectorAll('#wishes .chip.active')]
+      wishes:[...document.querySelectorAll('#wishes .chip.active')]
         .map(chip => chip.textContent.trim())
     };
 
-    if (!input.start || !input.end || input.end <= input.start) {
+    if (!input.area) {
+      alert('出発エリアを入力してください。');
+      return;
+    }
+
+    if (!input.start || !input.end) {
+      alert('開始時間と終了時間を入力してください。');
+      return;
+    }
+
+    if (input.end <= input.start) {
       alert('終了時間は開始時間より後に設定してください。');
       return;
     }
 
     try {
-  const datePlan = generatePlanData(input);
-  renderPlan(datePlan, input);
-} catch (error) {
-  alert('エラー内容：' + error.stack);
-  console.error(error);
+      const plan = generatePlan(input);
+      renderPlan(plan,input);
+    } catch(error) {
+      console.error(error);
+      alert('プラン作成中にエラーが発生しました。');
     }
   });
-});
-</script>  
-<div style="text-align:center; margin:20px;">
-  <button id="serverTestButton" type="button">
-    サーバー接続テスト
-  </button>
-  <p id="serverTestResult"></p>
-</div>
 
-<script>
-document.getElementById('serverTestButton').addEventListener('click', async () => {
-  const result = document.getElementById('serverTestResult');
-  result.textContent = '接続確認中...';
-
-  try {
-    const data = await window.dateMateApi.checkDateMateServer();
-    result.textContent = data.message;
-  } catch (error) {
-    result.textContent = '接続に失敗しました';
-  }
 });
 </script>
-  <script src="place.js"></script>
+
+<script src="place.js"></script>
 </body>
 </html>
