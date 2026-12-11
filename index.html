@@ -1082,28 +1082,53 @@ document.addEventListener('DOMContentLoaded', () => {
       results.appendChild(empty);
     }
 
-    samples.forEach(place => {
-      const card = document.createElement('div');
-      card.className = 'summaryCard';
+(async () => {
+  for (const place of samples) {
+    const card = document.createElement('div');
+    card.className = 'summaryCard';
 
-      const name = document.createElement('b');
-      name.textContent = place;
+    const name = document.createElement('b');
+    name.textContent = place;
 
-      const note = document.createElement('small');
-      note.textContent = '価格・営業状況は未確認です。';
+    const address = document.createElement('small');
+    address.textContent = '住所を検索しています…';
+    address.style.display = 'block';
 
-      const link = document.createElement('a');
-      link.className = 'placeLink';
-      link.href =
-        'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent(place + ' ' + area + ' 大阪');
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Googleマップで探す →';
+    const note = document.createElement('small');
+    note.textContent = '価格・営業状況は未確認です。';
 
-      card.append(name,note,link);
-      results.appendChild(card);
-    });
+    const link = document.createElement('a');
+    link.className = 'placeLink';
+    link.href =
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(place + ' ' + area + ' 大阪');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Googleマップで探す →';
+
+    card.append(name, address, note, link);
+    results.appendChild(card);
+
+    try {
+      const matches = await window.dateMateApi.searchPlaces(
+        place,
+        area + ' 大阪'
+      );
+
+      if (matches && matches.length > 0) {
+        address.textContent = '住所候補：' + matches[0].address;
+      } else {
+        address.textContent = '住所情報なし';
+      }
+    } catch (error) {
+      address.textContent = '住所を取得できませんでした';
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 1100));
+  }
+})();
+
+
 
     // 実在店舗検索
     async function searchRealPlaces() {
