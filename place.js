@@ -142,9 +142,9 @@ async function searchRealPlacesByCategory(category, area) {
   const query = `
     [out:json][timeout:25];
     (
-      ${filters.replaceAll("nwr", `nwr(around:1500,${location.lat},${location.lon})`)}
+      ${filters.replaceAll("nwr", `nwr(around:5000,${location.lat},${location.lon})`)}
     );
-    out center tags 35;
+    out center tags 100;
   `;
 
   const response = await fetch(
