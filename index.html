@@ -1151,7 +1151,26 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        places.forEach(place => {
+
+        const budget = Number(input.budget);
+
+        const sortedPlaces = [...places].sort((a, b) => {
+          const aKnown = Number.isFinite(a.estimatedPriceMax);
+          const bKnown = Number.isFinite(b.estimatedPriceMax);
+
+          if (aKnown && !bKnown) return -1;
+          if (!aKnown && bKnown) return 1;
+          if (!aKnown && !bKnown) return 0;
+
+          const aFits = a.estimatedPriceMax <= budget;
+          const bFits = b.estimatedPriceMax <= budget;
+
+          if (aFits !== bFits) return aFits ? -1 : 1;
+
+          return a.estimatedPriceMin - b.estimatedPriceMin;
+        });
+
+        sortedPlaces.forEach(place => {
           const card = document.createElement('div');
           card.className = 'summaryCard';
 
@@ -1159,10 +1178,30 @@ document.addEventListener('DOMContentLoaded', () => {
           name.textContent = place.name;
 
           const address = document.createElement('small');
-          address.textContent = place.address;
+          address.textContent = place.address || '住所情報なし';
+          address.style.display = 'block';
 
           const priceNote = document.createElement('small');
-          priceNote.textContent = '価格帯：未確認';
+          priceNote.style.display = 'block';
+
+          if (
+            Number.isFinite(place.estimatedPriceMin) &&
+            Number.isFinite(place.estimatedPriceMax)
+          ) {
+            const min = place.estimatedPriceMin.toLocaleString('ja-JP');
+            const max = place.estimatedPriceMax.toLocaleString('ja-JP');
+
+            priceNote.textContent =
+              `2人分の推定目安：${min}〜${max}円（実際の価格は未確認）`;
+
+            if (place.estimatedPriceMax <= budget) {
+              priceNote.textContent += ' ・予算内の目安';
+            } else {
+              priceNote.textContent += ' ・予算を超える可能性あり';
+            }
+          } else {
+            priceNote.textContent = '価格目安：未確認';
+          }
 
           const link = document.createElement('a');
           link.className = 'placeLink';
@@ -1171,7 +1210,7 @@ document.addEventListener('DOMContentLoaded', () => {
           link.rel = 'noopener noreferrer';
           link.textContent = 'Googleマップで見る →';
 
-          card.append(name,address,priceNote,link);
+          card.append(name, address, priceNote, link);
           realList.appendChild(card);
         });
 
