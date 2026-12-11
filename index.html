@@ -805,6 +805,65 @@ document.addEventListener('DOMContentLoaded', () => {
     return '大阪';
   }
 
+  // 店名・施設名・カテゴリーから、お店ごとのおすすめ理由を作る
+  function getPlaceRecommendationReason(place, category) {
+    const name = typeof place === 'string'
+      ? place
+      : (place?.name || '');
+    const text = name.toLowerCase();
+
+    // 店名から特徴を推測できる場合は、その特徴を優先
+    if (/たこ焼|たこやき|わなか/.test(name)) {
+      return '🐙 大阪らしいたこ焼きを気軽に楽しみたいときに';
+    }
+    if (/お好み焼|きじ|粉もん/.test(name)) {
+      return '🥢 大阪名物のお好み焼きを楽しみたいときに';
+    }
+    if (/ラーメン|金龍/.test(name)) {
+      return '🍜 麺類をしっかり食べたいときの候補に';
+    }
+    if (/寿司|鮨|すし|鯛之鯛/.test(name)) {
+      return '🐟 寿司や魚料理を楽しみたいときの候補に';
+    }
+    if (/焼肉|肉/.test(name)) {
+      return '🥩 お肉をメインに食事を楽しみたい日に';
+    }
+    if (/天ぷら/.test(name)) {
+      return '🍤 揚げたての天ぷらを楽しみたいときに';
+    }
+    if (/カレー|自由軒/.test(name)) {
+      return '🍛 カレー系の食事を楽しみたいときに';
+    }
+    if (/イタリアン|パスタ|ピザ/.test(name)) {
+      return '🍝 洋食やパスタを楽しみたい日の候補に';
+    }
+    if (/ホテル|ラウンジ/.test(name)) {
+      return '✨ ホテル内で少し特別な食事や休憩を探す日に';
+    }
+    if (/公園|緑地|庭園/.test(name)) {
+      return '🌿 緑のある場所で散歩や休憩を楽しめる候補';
+    }
+    if (/観覧車|展望台|スカイビル|ハルカス/.test(name)) {
+      return '🌇 景色を楽しむお出かけ先としてチェック';
+    }
+    if (/横丁|道頓堀|商店街|街並み/.test(name)) {
+      return '🚶 街歩きや周辺のお店めぐりを楽しみたいときに';
+    }
+    if (/カフェ|珈琲|コーヒー|スターバックス|ブルーボトル|ドトール/.test(name)) {
+      return '☕ 飲み物やスイーツを楽しみながらひと休み';
+    }
+    if (/レストラン|飲食店|ダイニング/.test(name)) {
+      return '🍽️ 食事を楽しみたいときにチェックしたい候補';
+    }
+
+    // 店名だけでは特徴を判断できない場合はカテゴリーに合わせる
+    if (category === 'cafe') return '☕ お出かけの途中でひと休みしたいときに';
+    if (category === 'walk') return '🌿 食後の散歩や街歩きを楽しみたいときに';
+    if (category === 'dinner') return '🌙 一日の締めくくりに夕食を楽しみたいときに';
+    if (category === 'lunch') return '🍽️ お昼ごはんのお店を探しているときの候補に';
+    return '♡ デートの行き先候補としてチェック';
+  }
+
   // サンプル候補を取得
   function getSamplePlaces(area, budgetType, category) {
     return spotOptions[area]?.[budgetType]?.[category] || [];
@@ -1101,17 +1160,7 @@ document.addEventListener('DOMContentLoaded', () => {
         reason.style.display = 'block';
         reason.style.marginTop = '6px';
         reason.style.color = '#d66b91';
-
-        const sampleReasons = {
-          lunch: '🍽️ ランチを楽しみたいときの参考候補',
-          dinner: '🌙 ディナーを楽しみたいときの参考候補',
-          cafe: '☕ 休憩や会話を楽しみたいときの参考候補',
-          walk: '🌿 散歩やお出かけの参考候補'
-        };
-
-        reason.textContent =
-          sampleReasons[category] ||
-          '♡ デート候補のひとつとしてチェック';
+        reason.textContent = getPlaceRecommendationReason(place, category);
 
         const link = document.createElement('a');
         link.className = 'placeLink';
@@ -1249,33 +1298,12 @@ document.addEventListener('DOMContentLoaded', () => {
             priceNote.textContent = '価格目安：未確認';
           }
 
-          // 店舗カテゴリーに応じたおすすめ理由
+          // 店名と取得カテゴリーに合わせたおすすめ理由
           const reason = document.createElement('small');
           reason.style.display = 'block';
           reason.style.marginTop = '6px';
           reason.style.color = '#d66b91';
-
-          if (place.category === 'cafe') {
-            reason.textContent =
-              '☕ 休憩やゆっくりしたデートにおすすめ';
-          } else if (
-            place.category === 'restaurant' ||
-            place.category === 'fast_food' ||
-            place.category === 'food_court'
-          ) {
-            reason.textContent =
-              '🍽️ 食事を楽しみたいときにおすすめ';
-          } else if (
-            place.category === 'park' ||
-            place.category === 'attraction' ||
-            place.category === 'viewpoint'
-          ) {
-            reason.textContent =
-              '🌿 散歩やお出かけにおすすめ';
-          } else {
-            reason.textContent =
-              '♡ デート候補のひとつとしてチェック';
-          }
+          reason.textContent = getPlaceRecommendationReason(place, category);
 
           const link = document.createElement('a');
           link.className = 'placeLink';
