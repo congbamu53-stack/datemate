@@ -1082,53 +1082,67 @@ document.addEventListener('DOMContentLoaded', () => {
       results.appendChild(empty);
     }
 
-(async () => {
-  for (const place of samples) {
-    const card = document.createElement('div');
-    card.className = 'summaryCard';
+    (async () => {
+      for (const place of samples) {
+        const card = document.createElement('div');
+        card.className = 'summaryCard';
 
-    const name = document.createElement('b');
-    name.textContent = place;
+        const name = document.createElement('b');
+        name.textContent = place;
 
-    const address = document.createElement('small');
-    address.textContent = '住所を検索しています…';
-    address.style.display = 'block';
+        const address = document.createElement('small');
+        address.textContent = '住所を検索しています…';
+        address.style.display = 'block';
 
-    const note = document.createElement('small');
-    note.textContent = '価格・営業状況は未確認です。';
+        const note = document.createElement('small');
+        note.textContent = '価格・営業状況は未確認です。';
 
-    const link = document.createElement('a');
-    link.className = 'placeLink';
-    link.href =
-      'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent(place + ' ' + area + ' 大阪');
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'Googleマップで探す →';
+        const reason = document.createElement('small');
+        reason.style.display = 'block';
+        reason.style.marginTop = '6px';
+        reason.style.color = '#d66b91';
 
-    card.append(name, address, note, link);
-    results.appendChild(card);
+        const sampleReasons = {
+          lunch: '🍽️ ランチを楽しみたいときの参考候補',
+          dinner: '🌙 ディナーを楽しみたいときの参考候補',
+          cafe: '☕ 休憩や会話を楽しみたいときの参考候補',
+          walk: '🌿 散歩やお出かけの参考候補'
+        };
 
-    try {
-      const matches = await window.dateMateApi.searchPlaces(
-        place,
-        area + ' 大阪'
-      );
+        reason.textContent =
+          sampleReasons[category] ||
+          '♡ デート候補のひとつとしてチェック';
 
-      if (matches && matches.length > 0) {
-        address.textContent = '住所候補：' + matches[0].address;
-      } else {
-        address.textContent = '住所情報なし';
+        const link = document.createElement('a');
+        link.className = 'placeLink';
+        link.href =
+          'https://www.google.com/maps/search/?api=1&query=' +
+          encodeURIComponent(place + ' ' + area + ' 大阪');
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Googleマップで探す →';
+
+        card.append(name, address, note, reason, link);
+        results.appendChild(card);
+
+        try {
+          const matches = await window.dateMateApi.searchPlaces(
+            place,
+            area + ' 大阪'
+          );
+
+          if (matches && matches.length > 0) {
+            address.textContent = '住所候補：' + matches[0].address;
+          } else {
+            address.textContent = '住所情報なし';
+          }
+        } catch (error) {
+          address.textContent = '住所を取得できませんでした';
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 1100));
       }
-    } catch (error) {
-      address.textContent = '住所を取得できませんでした';
-    }
-
-    await new Promise(resolve => setTimeout(resolve, 1100));
-  }
-})();
-
-
+    })();
 
     // 実在店舗検索
     async function searchRealPlaces() {
@@ -1151,9 +1165,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-
         const budget = Number(input.budget);
-
 
         // 店舗の重複を除去
         const uniquePlaces = Array.from(
@@ -1204,7 +1216,6 @@ document.addEventListener('DOMContentLoaded', () => {
           ...shufflePlaces(overBudget)
         ];
 
-
         sortedPlaces.forEach(place => {
           const card = document.createElement('div');
           card.className = 'summaryCard';
@@ -1238,6 +1249,34 @@ document.addEventListener('DOMContentLoaded', () => {
             priceNote.textContent = '価格目安：未確認';
           }
 
+          // 店舗カテゴリーに応じたおすすめ理由
+          const reason = document.createElement('small');
+          reason.style.display = 'block';
+          reason.style.marginTop = '6px';
+          reason.style.color = '#d66b91';
+
+          if (place.category === 'cafe') {
+            reason.textContent =
+              '☕ 休憩やゆっくりしたデートにおすすめ';
+          } else if (
+            place.category === 'restaurant' ||
+            place.category === 'fast_food' ||
+            place.category === 'food_court'
+          ) {
+            reason.textContent =
+              '🍽️ 食事を楽しみたいときにおすすめ';
+          } else if (
+            place.category === 'park' ||
+            place.category === 'attraction' ||
+            place.category === 'viewpoint'
+          ) {
+            reason.textContent =
+              '🌿 散歩やお出かけにおすすめ';
+          } else {
+            reason.textContent =
+              '♡ デート候補のひとつとしてチェック';
+          }
+
           const link = document.createElement('a');
           link.className = 'placeLink';
           link.href = place.mapUrl;
@@ -1245,7 +1284,7 @@ document.addEventListener('DOMContentLoaded', () => {
           link.rel = 'noopener noreferrer';
           link.textContent = 'Googleマップで見る →';
 
-          card.append(name, address, priceNote, link);
+          card.append(name, address, priceNote, reason, link);
           realList.appendChild(card);
         });
 
