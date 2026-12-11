@@ -186,15 +186,31 @@ async function searchRealPlacesByCategory(category, area) {
 
     usedNames.add(name);
 
+   
+    const priceRanges = {
+      cafe: [1500, 4000],
+      restaurant: [3000, 8000],
+      fast_food: [1200, 3000],
+      food_court: [1500, 3500],
+      park: [0, 1000],
+      attraction: [1000, 5000]
+    };
+
+    const type = tags.amenity || tags.leisure || tags.tourism || "";
+    const range = priceRanges[type] || null;
+
     results.push({
       name,
       address: makeDateMateAddress(tags),
       lat,
       lon,
-      category: tags.amenity || tags.leisure || tags.tourism || "",
+      category: type,
+      estimatedPriceMin: range ? range[0] : null,
+      estimatedPriceMax: range ? range[1] : null,
       mapUrl:
         `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
     });
+
   }
 
   return results;
