@@ -1154,21 +1154,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const budget = Number(input.budget);
 
-        const sortedPlaces = [...places].sort((a, b) => {
-          const aKnown = Number.isFinite(a.estimatedPriceMax);
-          const bKnown = Number.isFinite(b.estimatedPriceMax);
 
-          if (aKnown && !bKnown) return -1;
-          if (!aKnown && bKnown) return 1;
-          if (!aKnown && !bKnown) return 0;
+        // 店舗の重複を除去
+        const uniquePlaces = Array.from(
+          new Map(
+            places.map(place => [
+              `${place.name}_${place.lat}_${place.lon}`,
+              place
+            ])
+          ).values()
+        );
 
-          const aFits = a.estimatedPriceMax <= budget;
-          const bFits = b.estimatedPriceMax <= budget;
+        // 予算内の店舗を優先
+        const withinBudget = [];
+        const overBudget = [];
+        const unknownPrice = [];
 
-          if (aFits !== bFits) return aFits ? -1 : 1;
-
-          return a.estimatedPriceMin - b.estimatedPriceMin;
+        uniquePlaces.forEach(place => {
+          if (
+            Number.isFinite(place.estimatedPriceMax) &&
+            place.estimatedPriceMax <= budget
+          ) {
+            withinBudget.push(place);
+          } else if (
+            Number.isFinite(place.estimatedPriceMax)
+          ) {
+            overBudget.push(place);
+          } else {
+            unknownPrice.push(place);
+          }
         });
+
+        // 各グループをランダムに並べ替える
+        function shufflePlaces(array) {
+          const shuffled = [...array];
+
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] =
+              [shuffled[j], shuffled[i]];
+          }
+
+          return shuffled;
+        }
+
+        const sortedPlaces = [
+          ...shufflePlaces(withinBudget),
+          ...shufflePlaces(unknownPrice),
+          ...shufflePlaces(overBudget)
+        ];
+
 
         sortedPlaces.forEach(place => {
           const card = document.createElement('div');
